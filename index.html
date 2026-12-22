@@ -1,0 +1,1796 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Elicia Bryant | Portfolio</title>
+
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /*
+       * =========================================================
+       * HOMEPAGE-SPECIFIC STYLES
+       * =========================================================
+       * These styles apply only to the portfolio homepage.
+       */
+      :root {
+        --portfolio-accent: var(--cyan-400, #22d3ee);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        overflow-x: hidden;
+      }
+
+      /* Keep the main navigation visible while scrolling. */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(12px);
+      }
+
+      /* Show scrolling progress as a thin bar at the top of the page. */
+      .scroll-progress {
+        position: fixed;
+        inset: 0 auto auto 0;
+        z-index: 20;
+        height: 3px;
+        width: 0;
+        background: var(--portfolio-accent);
+        box-shadow: 0 0 12px var(--portfolio-accent);
+      }
+
+      /* Place a subtle code motif behind the hero content. */
+      .hero {
+        position: relative;
+        isolation: isolate;
+      }
+      .hero::after {
+        content: "</>";
+        position: absolute;
+        z-index: -1;
+        right: 7%;
+        top: 12%;
+        color: var(--portfolio-accent);
+        opacity: 0.08;
+        font: 800 clamp(7rem, 19vw, 17rem)/1 monospace;
+        transform: rotate(-8deg);
+        pointer-events: none;
+      }
+
+      /* Style compact status labels used in the hero and research cards. */
+      .tech-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        margin: 0.25rem 0 1rem;
+        padding: 0.5rem 0.8rem;
+        border: 1px solid
+          color-mix(in srgb, var(--portfolio-accent) 45%, transparent);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.55);
+        font: 600 0.76rem/1.2 monospace;
+        letter-spacing: 0.04em;
+      }
+      .tech-status::before {
+        content: "";
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background: #64a982;
+        box-shadow: 0 0 10px #64a982;
+      }
+
+      /* Add a decorative frame around the headshot. */
+      .hero-image {
+        position: relative;
+      }
+      .hero-image::before {
+        content: "";
+        position: absolute;
+        inset: -9px;
+        border: 1px solid var(--portfolio-accent);
+        border-radius: inherit;
+        opacity: 0.55;
+        animation: orbit 14s linear infinite;
+      }
+      .hero-image img {
+        position: relative;
+      }
+
+      /* Use consistent hover transitions for buttons and cards. */
+      .hero-buttons a,
+      .project-card,
+      .leadership-card {
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+      .hero-buttons a:hover {
+        transform: translateY(-3px);
+      }
+      .project-card:hover,
+      .leadership-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 14px 34px rgba(45, 28, 38, 0.12);
+      }
+
+      /* Fade sections in when they enter the viewport. */
+      .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 0.65s ease,
+          transform 0.65s ease;
+      }
+      .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+      }
+      .section-label {
+        color: var(--portfolio-accent);
+        font: 700 0.75rem/1.4 monospace;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      /* Share section spacing between research and contact. */
+      .research,
+      .contact {
+        padding: clamp(3rem, 8vw, 6rem) 8%;
+      }
+
+      .contact {
+        background: #0b1120;
+        color: #f1f5f9;
+      }
+
+      .research-header {
+        margin-bottom: 2rem;
+        text-align: center;
+      }
+      .research-header h2 {
+        margin: 0.75rem 0 0;
+        font-size: clamp(2rem, 4vw, 3rem);
+      }
+
+      /* Apply the same panel treatment to research and contact cards. */
+      .research-card,
+      .contact-panel {
+        padding: clamp(1.4rem, 4vw, 2.5rem);
+        border: 1px solid
+          color-mix(in srgb, var(--portfolio-accent) 35%, transparent);
+        border-radius: 1rem;
+        background: rgba(255, 255, 255, 0.48);
+      }
+
+      /* Add space below research-card titles. */
+      .research-card h3 {
+        margin-bottom: 1rem;
+      }
+      .research-card p {
+        margin: 0 0 0.75rem;
+      }
+      .research-card + .research-card {
+        margin-top: 1.5rem;
+      }
+      .research-poster-link {
+        display: inline-block;
+        margin-top: 0.5rem;
+        padding: 0.75rem 1rem;
+        border: 0;
+        border-radius: 0.65rem;
+        background: var(--portfolio-accent);
+        color: var(--deep-navy);
+        font: inherit;
+        font-weight: 700;
+        text-decoration: none;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+        cursor: pointer;
+      }
+      .research-poster-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(34, 211, 238, 0.2);
+      }
+      .research-poster-link:disabled {
+        background: #e2e8f0;
+        color: #475569;
+        cursor: not-allowed;
+      }
+      .research-poster-link:disabled:hover {
+        transform: none;
+        box-shadow: none;
+      }
+      .research-status-not-started::before {
+        background: #94a3b8;
+        box-shadow: none;
+      }
+
+      /* Place contact details beside the form on larger screens. */
+      .contact-panel {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        align-items: start;
+        gap: 2rem;
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      .contact-intro h2 {
+        margin-bottom: 0.75rem;
+      }
+      .contact-intro > p {
+        margin: 0;
+      }
+      .contact-links {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.65rem;
+      }
+      .contact-links p {
+        margin: 0;
+      }
+      .contact-form {
+        display: grid;
+        gap: 0.65rem;
+      }
+      .contact-form label {
+        margin-top: 0.35rem;
+        color: #f1f5f9;
+        font-weight: 700;
+      }
+      .contact-form input,
+      .contact-form textarea {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 0.8rem 0.9rem;
+        border: 1px solid
+          color-mix(in srgb, var(--portfolio-accent) 35%, #cbd5e1);
+        border-radius: 0.65rem;
+        background: rgba(255, 255, 255, 0.8);
+        color: var(--gray-900);
+        font: inherit;
+      }
+      .contact-form textarea {
+        min-height: 8rem;
+        resize: vertical;
+      }
+      .contact-form input:focus-visible,
+      .contact-form textarea:focus-visible {
+        outline: 3px solid var(--portfolio-accent);
+        outline-offset: 2px;
+      }
+      .contact-submit {
+        justify-self: start;
+        margin-top: 0.35rem;
+        padding: 0.85rem 1.1rem;
+        border: 0;
+        border-radius: 0.65rem;
+        background: var(--portfolio-accent);
+        color: var(--deep-navy);
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .contact-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(34, 211, 238, 0.2);
+      }
+      .contact-form-note {
+        margin: 0.25rem 0 0;
+        color: #cbd5e1;
+        font-size: 0.85rem;
+        line-height: 1.5;
+      }
+      .contact-panel a {
+        color: var(--portfolio-accent);
+        font-weight: 700;
+      }
+      @media (max-width: 700px) {
+        .contact-panel {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Rotate the decorative frame around the headshot. */
+      @keyframes orbit {
+        to {
+          transform: rotate(352deg);
+        }
+      }
+
+      /* Respect reduced-motion preferences by disabling movement effects. */
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+/* =====================================
+   VOLUNTEER & COMMUNITY SERVICE
+===================================== */
+
+.volunteer-section {
+    padding: 80px 8%;
+    background: #0B1120;
+    color: #F1F5F9;
+    overflow: hidden;
+}
+
+/* SECTION HEADING */
+
+.volunteer-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.volunteer-header h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: #FFFFFF;
+    margin: 12px 0;
+}
+
+.volunteer-header > p:last-child {
+    color: #CBD5E1;
+    font-size: 1rem;
+}
+
+/* CAROUSEL CONTAINER */
+
+.volunteer-carousel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* PHOTO LAYOUT */
+
+.volunteer-stage {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.2fr)
+        minmax(0, 1fr)
+        minmax(0, 0.2fr);
+
+    align-items: center;
+    gap: 14px;
+
+    flex: 1;
+    min-width: 0;
+}
+
+/* MAIN PHOTO */
+
+.volunteer-feature {
+    position: relative;
+    overflow: hidden;
+
+    margin: 0;
+    min-width: 0;
+
+    border-radius: 18px;
+    border: 2px solid rgba(34, 211, 238, 0.55);
+
+    background: #111827;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.volunteer-feature img {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    max-height: 550px;
+    object-fit: contain;
+}
+
+/* HIDE EMPTY IMAGE */
+
+.volunteer-feature img[hidden],
+.volunteer-image-placeholder[hidden] {
+    display: none;
+}
+
+/* PLACEHOLDER BEFORE PHOTOS ARE ADDED */
+
+.volunteer-image-placeholder {
+    min-height: 280px;
+
+    display: grid;
+    place-items: center;
+
+    padding: 20px;
+    text-align: center;
+
+    color: #CBD5E1;
+}
+
+/* NEIGHBORING PHOTO PREVIEWS */
+
+.volunteer-preview {
+    height: 250px;
+
+    border-radius: 16px;
+
+    background-color: #111827;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+
+    border: 1px solid rgba(34, 211, 238, 0.2);
+
+    opacity: 0.6;
+}
+
+/* DARK PHOTO OVERLAY */
+
+.volunteer-caption {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    padding: 25px;
+
+    background: linear-gradient(
+        to top,
+        rgba(11, 17, 32, 0.96),
+        rgba(11, 17, 32, 0.05) 65%
+    );
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.35s ease,
+        visibility 0.35s ease;
+}
+
+/* SHOW CAPTION ON HOVER */
+
+.volunteer-feature:hover .volunteer-caption,
+.volunteer-feature:focus .volunteer-caption {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* EVENT TITLE */
+
+.volunteer-caption h3 {
+    color: #22D3EE;
+
+    font-size: 1.4rem;
+    margin-bottom: 6px;
+}
+
+/* ORGANIZATION NAME */
+
+.volunteer-caption p {
+    color: #FFFFFF;
+
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* NAVIGATION ARROWS */
+
+.volunteer-arrow {
+    flex-shrink: 0;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 50%;
+    border: 1px solid #22D3EE;
+
+    background: #111827;
+    color: #FFFFFF;
+
+    font-size: 1.3rem;
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.volunteer-arrow:hover {
+    background: #087E91;
+    transform: scale(1.06);
+}
+
+/* NAVIGATION DOTS */
+
+.volunteer-dots {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 9px;
+    margin-top: 25px;
+}
+
+.volunteer-dot {
+    width: 11px;
+    height: 11px;
+
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+
+    background: #64748B;
+    cursor: pointer;
+}
+
+.volunteer-dot.active {
+    background: #22D3EE;
+
+    box-shadow:
+        0 0 10px rgba(34, 211, 238, 0.5);
+}
+
+/* PHOTO COUNTER */
+
+.volunteer-counter {
+    text-align: center;
+    margin-top: 12px;
+
+    color: #CBD5E1;
+    font-size: 0.85rem;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.volunteer-arrow:focus-visible,
+.volunteer-dot:focus-visible,
+.volunteer-feature:focus-visible {
+    outline: 3px solid #22D3EE;
+    outline-offset: 4px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+    .volunteer-section {
+        padding: 60px 5%;
+    }
+
+    .volunteer-stage {
+        grid-template-columns:
+            minmax(0, 0.12fr)
+            minmax(0, 1fr)
+            minmax(0, 0.12fr);
+
+        gap: 8px;
+    }
+
+    .volunteer-preview {
+        height: 180px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .volunteer-carousel {
+        gap: 7px;
+    }
+
+    .volunteer-stage {
+        display: block;
+    }
+
+    .volunteer-preview {
+        display: none;
+    }
+
+    .volunteer-arrow {
+        width: 34px;
+        height: 34px;
+        font-size: 1rem;
+    }
+
+    .volunteer-caption {
+        position: relative;
+
+        opacity: 1;
+        visibility: visible;
+
+        padding: 15px;
+        background: #111827;
+    }
+}
+
+/* TOUCHSCREEN DEVICES */
+
+@media (hover: none) {
+
+    .volunteer-caption {
+        position: relative;
+
+        opacity: 1;
+        visibility: visible;
+
+        background: #111827;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .volunteer-caption,
+    .volunteer-arrow {
+        transition: none;
+    }
+}
+
+    </style>
+  </head>
+
+  <body>
+    <!-- =========================================================
+         PAGE SCROLL PROGRESS
+         Decorative progress bar; hidden from assistive technology.
+         ========================================================= -->
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- =========================================================
+         NAVIGATION
+         Links connect to the matching homepage section IDs.
+         ========================================================= -->
+    <nav>
+      <div class="logo"><span class="accent-cyan">EB</span> Elicia Bryant</div>
+
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#leadership">Leadership</a></li>
+        <li><a href="#volunteer">Volunteer</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- =========================================================
+         HERO
+         Introduction, opportunity status, profile links, and headshot.
+         ========================================================= -->
+    <section class="hero">
+      <div class="hero-text">
+        <span class="tech-status"
+          >OPEN TO SOFTWARE &amp; DATA OPPORTUNITIES</span
+        >
+
+        <p class="subtitle">COMPUTER SCIENCE STUDENT • FOUNDER • RESEARCHER</p>
+
+        <h1>Elicia Bryant</h1>
+
+        <h2>Computer Science Student at Winston-Salem State University</h2>
+
+        <p class="description">
+          Building technology that empowers independent thinking, leadership,
+          and community impact.
+        </p>
+
+        <div class="hero-buttons">
+          <a
+            href="assets/resume/Resume; EliciaABryant.pdf"
+            class="btn-primary"
+            target="_blank"
+          >
+            View Resume
+          </a>
+
+          <a
+            href="https://github.com/bryantelicia54"
+            class="btn-secondary"
+            target="_blank"
+          >
+            GitHub
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/elicia-bryant/"
+            class="btn-secondary"
+            target="_blank"
+          >
+            LinkedIn
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img
+          src="assets/images/2027Headshot; Elicia Bryant.jpg"
+          alt="Elicia Bryant Headshot"
+        />
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABOUT
+         Background, career goals, and areas of interest.
+         ========================================================= -->
+    <section id="about" class="about reveal">
+      <div class="about-container">
+        <div class="about-text">
+          <h2>Purpose-Driven Technology. People-First Leadership.</h2>
+
+          <p>
+          I am a senior Computer Science student at Winston-Salem State University, 
+          pursuing a minor in Mathematics and aspiring to become a Software and Data Engineer.
+          My technical background includes Python, Java, JavaScript, SQL, REST APIs, Agile development, 
+          and technical troubleshooting. Through my software engineering internship at Nationwide Insurance, 
+          IT Help Desk experience, and projects involving artificial intelligence and data analytics, 
+          I have developed a foundation in building, supporting, and improving technology-driven solutions.
+          My extracurricular leadership experiences have strengthened my communication, collaboration, 
+          problem-solving, and organizational abilities. As the Founder and President of RAMSCode, CIAA SAAC 
+          Secretary, SAAC Vice President, Campus Ambassador, and Legacy Leader, I have embraced opportunities 
+          to support others, encourage professional development, and contribute to my university community. 
+          Driven by a commitment to being a champion of service, I aspire to apply my technical expertise 
+          and leadership skills to solve meaningful problems, expand access to technology, and open doors for 
+          those who follow.
+          </p>
+
+          <div class="about-tags">
+            <span>Computer Science</span>
+
+            <span>RAMSCode Founder</span>
+
+            <span>Researcher</span>
+
+            <span>Student Leader</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FEATURED PROJECTS
+         Project summaries, technologies, progress, and related links.
+         ========================================================= -->
+    <section id="projects" class="projects reveal">
+      <div class="projects-header">
+        <h2>Featured Projects</h2>
+
+        <p>
+          Projects that highlight my technical skills, research experience, and
+          passion for solving problems.
+        </p>
+      </div>
+
+      <div class="projects-grid">
+        <!-- LOGIC LINK: research and a Chrome extension for problem-solving. -->
+        <div class="project-card">
+          <h3>Logic Link</h3>
+
+          <p>
+            Undergraduate research project focused on
+            encouraging independent problem-solving before using AI assistance
+            through the implementation of a Chrome extension.
+          </p>
+
+          <div class="skills">
+            <span>JavaScript</span>
+            <span>Python</span>
+            <span>Chrome APIs</span>
+            <span>Research</span>
+            <span>HTML/CSS</span>
+          </div>
+
+          <div class="project-progress">
+            <div class="project-progress-label">
+              <span>Project Progress</span>
+              <strong>50%</strong>
+            </div>
+            <progress
+              class="project-progress-bar"
+              value="50"
+              max="100"
+              aria-label="Logic Link project progress"
+            >
+              50%
+            </progress>
+          </div>
+
+          <div class="project-links">
+            <a
+              href="https://github.com/bryantelicia54/LogicLink-CSC4387"
+              target="_blank"
+            >
+              View on GitHub
+            </a>
+
+            <a
+              href="assets/images/projects/CSC4387;ResearchPoster;Elicia Bryant.pdf"
+              target="_blank"
+            >
+              View Research Poster
+            </a>
+          </div>
+        </div>
+
+        <!-- LEGO ANALYSIS REPORT: dashboard built with Power BI and Excel. -->
+        <div class="project-card">
+          <h3>LEGO Analysis Report</h3>
+
+          <p>
+            Turning numbers into stories. LEGO’s dashboard illustrates growth
+            over time, the rise in set complexity, and popular themes. An AI
+            chat box makes the report interactive, letting users ask questions
+            and get quick insights.
+          </p>
+
+          <div class="skills">
+            <span>Microsoft Power BI</span>
+            <span>Microsoft Excel</span>
+            <span>Analytics</span>
+            <span>Adobe Express</span>
+            <span>Visualization</span>
+          </div>
+
+          <div class="project-progress">
+            <div class="project-progress-label">
+              <span>Project Progress</span>
+              <strong>100%</strong>
+            </div>
+            <progress
+              class="project-progress-bar"
+              value="100"
+              max="100"
+              aria-label="LEGO Analysis Report project progress"
+            >
+              100%
+            </progress>
+          </div>
+
+          <div class="project-links">
+            <a
+              href="assets\images\projects\HOMEPAGE-LEGOPic.png"
+              target="_blank"
+            >
+              View on Power BI
+            </a>
+
+            <a
+              href="assets\images\projects\HOMEPAGE-LEGOPic.png"
+              target="_blank"
+            >
+              View Live Demo
+            </a>
+          </div>
+        </div>
+
+        <!-- SNAP, ACCESS, ACT: AI-powered incident-reporting concept. -->
+        <div class="project-card">
+          <h3>Snap, Access, Act</h3>
+
+          <p>
+            Snap, Access, Act is an AI-powered incident reporting idea for
+            Nationwide's mobile app. This tool allows users to report incidents
+            by capturing images, providing descriptions, and leveraging AI to
+            analyze the severity of the damage.
+          </p>
+
+          <div class="skills">
+            <span>Python</span>
+            <span>JavaScript</span>
+            <span>HTML/CSS</span>
+            <span>Git</span>
+            <span>GitHub</span>
+            <span>OpenAI</span>
+            <span>Project Management</span>
+          </div>
+
+          <div class="project-progress">
+            <div class="project-progress-label">
+              <span>Project Progress</span>
+              <strong>100%</strong>
+            </div>
+            <progress
+              class="project-progress-bar"
+              value="100"
+              max="100"
+              aria-label="Snap, Access, Act project progress"
+            >
+              100%
+            </progress>
+          </div>
+
+          <div class="project-links">
+            <a
+              href="https://www.linkedin.com/feed/update/urn:li:activity:7483947048141135872/"
+              target="_blank"
+            >
+              View Live Demo
+            </a>
+          </div>
+        </div>
+
+        <!-- RESUMEPRO: AI resume builder aligned with TMCF standards. -->
+        <div class="project-card">
+          <h3>ResumePro</h3>
+
+          <p>
+            ResumePro is an AI-powered resume builder designed to help students
+            and professionals improve their resumes using the standards
+            established by the Thurgood Marshall College Fund (TMCF). ResumePro
+            provides personalized feedback, identifies weaknesses, and offers
+            actionable recommendations.
+          </p>
+
+          <div class="skills">
+            <span>Microsoft Azure</span>
+            <span>HTML/CSS</span>
+            <span>JavaScript</span>
+            <span>Python with FastAPI</span>
+            <span>Azure OpenAI</span>
+            <span>PostgreSQL</span>
+          </div>
+
+          <div class="project-progress">
+            <div class="project-progress-label">
+              <span>Project Progress</span>
+              <strong>10%</strong>
+            </div>
+            <progress
+              class="project-progress-bar"
+              value="10"
+              max="100"
+              aria-label="ResumePro project progress"
+            >
+              10%
+            </progress>
+          </div>
+
+          <div class="project-links">
+            <a
+              href="assets\images\projects\HOMEPAGE-LEGOPic.png"
+              target="_blank"
+            >
+              View on GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LEADERSHIP
+         Cards link to detailed pages for each leadership position.
+         ========================================================= -->
+    <section id="leadership" class="leadership reveal">
+      <div class="leadership-header">
+        <h2>Leadership & Impact</h2>
+
+        <p>
+          Creating opportunities for growth, innovation, and community impact
+          through technology, research, and student leadership.
+        </p>
+      </div>
+
+      <div class="leadership-grid">
+        <a href="ramscode.html" class="leadership-link">
+          <div class="leadership-card">
+            <img
+              class="leadership-logo leadership-logo-dark"
+              src="assets/leadership/RAMScode/RAMS-Logo.png"
+              alt="RAMSCode logo"
+            />
+
+            <h3>RAMSCode Coding Organization</h3>
+
+            <h4>Founder & President</h4>
+
+            <p>
+              Lead a student technology organization focused on technical
+              development, professional growth, mentorship, community service,
+              and collaboration.
+            </p>
+          </div>
+        </a>
+
+        <a href="tf-xc.html" class="leadership-link">
+          <div class="leadership-card">
+            <img
+              class="leadership-logo"
+              src="assets/leadership/TF&amp;XC/TFXC-Logo.jpg"
+              alt="WSSU Track and Field and Cross Country logo"
+            />
+
+            <h3>Women's Track & Field and Cross Country</h3>
+
+            <h4>Head Captain</h4>
+
+            <p>
+              The Head Captain leads Winston-Salem State University's women's
+              track and field and cross country teams, providing strategic
+              direction, mentorship, and support to promote competitive
+              excellence and student development.
+            </p>
+          </div>
+        </a>
+
+        <a href="saac.html" class="leadership-link">
+          <div class="leadership-card">
+            <img
+              class="leadership-logo"
+              src="assets/leadership/SAAC/SAACLogo.svg"
+              alt="SAAC logo"
+            />
+
+            <h3>Student-Athlete Advisory Committee</h3>
+
+            <h4>Vice President</h4>
+
+            <p>
+              Enhance the total student-athlete experience at WSSU by promoting
+              equitable opportunity for all student-athletes and amplifying the
+              RAMILY atmosphere, while protecting the mind, body, and soul of
+              student-athletes.
+            </p>
+          </div>
+        </a>
+
+        <a href="campus-ambassador.html" class="leadership-link">
+          <div class="leadership-card">
+            <img
+              class="leadership-logo"
+              src="assets/leadership/CampusAmbassador/CA-Logo.jpg"
+              alt="WSSU Campus Ambassadors logo"
+            />
+
+            <h3>WSSU Campus Ambassadors</h3>
+
+            <h4>Campus Ambassador</h4>
+
+            <p>
+              The Campus Ambassador represents Winston-Salem State University
+              and shares its history, attributes, benefits, and services while
+              hosting and welcoming campus visitors.
+            </p>
+          </div>
+        </a>
+
+        <a href="legacy-leader.html" class="leadership-link">
+          <div class="leadership-card">
+            <img
+              class="leadership-logo"
+              src="assets/leadership/LegacyLeader/LL-Logo.jpg"
+              alt="WSSU Legacy Leaders logo"
+            />
+
+            <h3>WSSU Legacy Leaders</h3>
+
+            <h4>Legacy Leader</h4>
+
+            <p>
+              Serve as a mentor and role model for first-year and transfer
+              students, providing guidance, support, and resources to help them
+              navigate their college experience and achieve academic and
+              personal success.
+            </p>
+          </div>
+        </a>
+
+        <a href="ciaa.html" class="leadership-link">
+          <div class="leadership-card">
+            <img
+              class="leadership-logo"
+              src="assets/leadership/CIAA/CIAA-SAAC-Logo.jpg"
+              alt="Central Intercollegiate Athletic Association logo"
+            />
+
+            <h3>Central Intercollegiate Athletic Association</h3>
+
+            <h4>Secretary</h4>
+
+            <p>
+              Manages communications, organizes meetings, and
+              supports effective coordination between member institutions.
+            </p>
+          </div>
+        </a>
+
+        <a href="rha.html" class="leadership-link">
+          <div class="leadership-card">
+            <img
+              class="leadership-logo"
+              src="assets/leadership/RHA/RHA-Logo.jpg"
+              alt="Residence Hall Association logo"
+            />
+
+            <h3>Residence Hall Association</h3>
+
+            <h4>National Communications Chair (NCC)</h4>
+
+            <p>
+              The Residence Hall Association is a student-led organization that
+              represents the interests of students living in campus residence
+              halls. It builds community, provides support, and advocates for
+              residents.
+            </p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+<!-- =====================================
+     VOLUNTEER & COMMUNITY SERVICE
+===================================== -->
+
+<section id="volunteer" class="volunteer-section reveal">
+
+    <div class="volunteer-header">
+
+        <p class="section-label">
+            Community Impact / 01
+        </p>
+
+        <h2>Service Beyond the Classroom</h2>
+
+        <p>
+            Giving back. Creating connections. Making an impact.
+        </p>
+
+    </div>
+
+    <!-- PHOTO CAROUSEL -->
+
+    <div class="volunteer-carousel">
+
+        <!-- PREVIOUS BUTTON -->
+
+        <button
+            class="volunteer-arrow volunteer-prev"
+            type="button"
+            aria-label="Previous photograph"
+        >
+            &#10094;
+        </button>
+
+        <!-- PHOTO DISPLAY -->
+
+        <div class="volunteer-stage">
+
+            <!-- PREVIOUS PHOTO PREVIEW -->
+
+            <div
+                class="volunteer-preview volunteer-preview-prev"
+                aria-hidden="true"
+            ></div>
+
+            <!-- MAIN PHOTO -->
+
+            <figure class="volunteer-feature" tabindex="0">
+
+                <img
+                    id="volunteer-active-image"
+                    alt=""
+                    hidden
+                >
+
+                <div
+                    class="volunteer-image-placeholder"
+                    id="volunteer-placeholder"
+                >
+                    Add your volunteer photograph path
+                </div>
+
+                <!-- HOVER DESCRIPTION -->
+
+                <figcaption class="volunteer-caption">
+
+                    <h3 id="volunteer-active-title"></h3>
+
+                    <p id="volunteer-active-org"></p>
+
+                </figcaption>
+
+            </figure>
+
+            <!-- NEXT PHOTO PREVIEW -->
+
+            <div
+                class="volunteer-preview volunteer-preview-next"
+                aria-hidden="true"
+            ></div>
+
+        </div>
+
+        <!-- NEXT BUTTON -->
+
+        <button
+            class="volunteer-arrow volunteer-next"
+            type="button"
+            aria-label="Next photograph"
+        >
+            &#10095;
+        </button>
+
+    </div>
+
+    <!-- NAVIGATION DOTS -->
+
+    <div
+        class="volunteer-dots"
+        aria-label="Choose a volunteer photograph"
+    ></div>
+
+    <!-- PHOTO COUNTER -->
+
+    <p
+        class="volunteer-counter"
+        aria-live="polite"
+    ></p>
+
+</section>
+    
+
+    <!-- =========================================================
+         RESEARCH
+         Project cards show status, research questions, and focus areas.
+         ========================================================= -->
+    <section id="research" class="research reveal">
+      <div class="research-header">
+        <p class="section-label">Research / 01</p>
+        <h2>Research &amp; Innovation</h2>
+      </div>
+      <div class="research-card">
+        <h3>
+          Technology Dependence and Human Autonomy: Its Impact on Confidence,
+          Independence, and Task Execution
+        </h3>
+        <span class="tech-status">Research status: Ongoing</span>
+        <p>
+          My undergraduate research explores how Logic Link can encourage
+          learners to work through problems independently before turning to AI
+          assistance.
+        </p>
+        <p>
+          <strong>Research question:</strong> How does using Logic Link affect
+          learners' confidence, independence, and task completion when solving
+          problems before turning to AI assistance?
+        </p>
+        <p>
+          <strong>Focus:</strong> Human-Computer Interaction · Artificial
+          Intelligence · Education
+        </p>
+        <a
+          class="research-poster-link"
+          href="assets/documents/posters/CSC4387;ResearchPoster;Elicia Bryant.pdf"
+          target="_blank"
+          rel="noopener"
+        >
+          View Research Poster (PDF)
+        </a>
+      </div>
+      <div class="research-card">
+        <h3>
+          From Video to Movement Metrics: Assessing Running Mechanics with
+          Computer Vision
+        </h3>
+        <span class="tech-status research-status-not-started"
+          >Research status: Not started</span
+        >
+        <p>
+          This proposed project explores whether computer vision and
+          pose-estimation models can use standard smartphone video to measure
+          running mechanics such as stride symmetry, knee motion, cadence, and
+          trunk position.
+        </p>
+        <p>
+          <strong>Research question:</strong> Can smartphone video reliably
+          measure selected running mechanics across different camera angles and
+          running conditions?
+        </p>
+        <p>
+          <strong>Focus:</strong> Computer Vision · Machine Learning ·
+          Biomechanics · Sports Performance
+        </p>
+        <button class="research-poster-link" type="button" disabled>
+          Research Poster Coming Soon
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONTACT
+         Contact details and a form that prepares an email draft.
+         ========================================================= -->
+    <section id="contact" class="contact reveal">
+      <p class="section-label">Next / Let’s connect</p>
+      <div class="contact-panel">
+        <div class="contact-info">
+          <div class="contact-intro">
+            <h2>Have an opportunity or idea?</h2>
+            <p>
+              I’d love to connect about software, data, research, and community
+              impact.
+            </p>
+          </div>
+          <div class="contact-links">
+            <p>
+              <strong>Email:</strong>
+              <a href="mailto:bryantelicia54@gmail.com"
+                >bryantelicia54@gmail.com</a
+              >
+            </p>
+            <p>
+              <strong>Phone:</strong>
+              <a href="tel:+17866048383">(786) 604-8383</a>
+            </p>
+            <a
+              href="https://www.linkedin.com/in/elicia-bryant/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Connect on LinkedIn <span aria-hidden="true">↗</span></a
+            >
+          </div>
+        </div>
+        <form class="contact-form" id="contact-form">
+          <label for="contact-name">Your name</label>
+          <input
+            id="contact-name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            maxlength="100"
+            required
+          />
+
+          <label for="contact-email">Your email</label>
+          <input
+            id="contact-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            maxlength="254"
+            required
+          />
+
+          <label for="contact-message">Message</label>
+          <textarea
+            id="contact-message"
+            name="message"
+            rows="5"
+            maxlength="5000"
+            required
+          ></textarea>
+
+          <button class="contact-submit" type="submit">Compose Email</button>
+          <p class="contact-form-note">
+            This opens your default email app with a prepared message. Review
+            the draft and click Send to contact me.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FOOTER
+         Copyright and portfolio attribution.
+         ========================================================= -->
+    <footer class="portfolio-footer">
+      <small>© 2026 Elicia Bryant · Built with purpose.</small>
+    </footer>
+
+    <script>
+      // Update the reading-progress bar as the visitor scrolls.
+      const progressBar = document.querySelector(".scroll-progress");
+      const updateProgress = () => {
+        const range =
+          document.documentElement.scrollHeight - window.innerHeight;
+        const progress = range > 0 ? (window.scrollY / range) * 100 : 0;
+        progressBar.style.width = `${progress}%`;
+      };
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      updateProgress();
+
+      // Prepare one email draft from the visitor's contact form fields.
+      const contactForm = document.querySelector("#contact-form");
+
+contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    
+    const name = document.querySelector("#contact-name").value.trim();
+    const email = document.querySelector("#contact-email").value.trim();
+    const message = document.querySelector("#contact-message").value.trim();
+
+    const subject = encodeURIComponent(`Portfolio contact from ${name}`);
+
+    const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+    );
+
+    window.location.href =
+        `mailto:bryantelicia54@gmail.com?subject=${subject}&body=${body}`;
+});      
+
+contactForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const name = document.querySelector("#contact-name").value.trim();
+        const email = document.querySelector("#contact-email").value.trim();
+        const message = document.querySelector("#contact-message").value.trim();
+        const parameters = new URLSearchParams({
+          subject: `Portfolio contact from ${name}`,
+          body: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
+        });
+
+        window.location.href =
+          `mailto:bryantelicia54@gmail.com?${parameters.toString()}`;
+      });
+
+      // Reveal each section once when it first enters the viewport.
+      const sections = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries, currentObserver) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                currentObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 },
+        );
+        sections.forEach((section) => observer.observe(section));
+      } else {
+        sections.forEach((section) => section.classList.add("is-visible"));
+      }
+
+/* =====================================
+   VOLUNTEER PHOTO CAROUSEL
+===================================== */
+
+const volunteerPhotos = [
+
+    {
+        image: "assets/leadership/RAMScode/RAMS-StriveForPeace-Nov19-26.png",
+        title: "Strive for Peace",
+        organization: "RAMSCode: Advocacy for Gun Violence Prevention",
+    },
+
+    {
+        image: "assets/leadership/TF&XC/TFXC-YMCABrighterBeginnings23.jpg",
+        title: "YMCA Brighter Beginnings",
+        organization: "T&F/XC: Showing Up Matters"
+    },
+
+    {
+        image: "assets/leadership/SAAC/SAAC-AthleteCafeTakeOver; Nov4-2026.jpeg",
+        title: "Café Takeover",
+        organization: "WSSU SAAC: Serving Beyond the Game"
+    },
+
+    {
+        image: "assets/leadership/SAAC/SAAC-DiggsElem03-31-25.jpg",
+        title: "Reading Day",
+        organization: "WSSU SAAC: Reading Literacy Is Fundamental"
+    },
+
+    {
+        image: "assets\\leadership\\SAAC\\SAAC-MentalHealthAwarenessWalk; Nov3-2026.png",
+        title: "Mental Health Walk",
+        organization: "WSSU SAAC: Promoting Mental Health Awareness"
+    },
+
+    {
+        image: "assets/leadership/SAAC/SAAC-SmittyProject.jpeg",
+        title: "Smitty's Project Boot Camp",
+        organization: "WSSU SAAC: Empowering Student Leaders"
+    },
+
+    {
+        image: "assets/leadership/LegacyLeader/LL-LeadershipPhoto1.jpg",
+        title: "Ramdition",
+        organization: "WSSU Legacy Leaders: Celebrating Lambs to Rams Tradition"
+    },
+
+    {
+        image: "assets/leadership/CIAA/CIAASAAC-ReadingChallenge.jpeg",
+        title: "Reading Challenge",
+        organization: "CIAA SAAC: Promoting Literacy and Education"
+    },
+
+    {
+        image: "assets/leadership/CIAA/CIAASAAC-SM2.jpeg",
+        title: "Annual Samaritan's Feet",
+        organization: "CIAA SAAC: Serving the Community with Compassion"
+    },
+
+    {
+        image: "assets/leadership/WIT/WIT-TechCampDay3.jpg",
+        title: "Tech Leader",
+        organization: "WIT: Empowering Knowledge and Innovation in Technology"
+    }
+
+];
+
+
+/* CURRENT PHOTO */
+
+let volunteerIndex = 0;
+
+
+/* HTML ELEMENTS */
+
+const volunteerImage =
+    document.querySelector("#volunteer-active-image");
+
+const volunteerPlaceholder =
+    document.querySelector("#volunteer-placeholder");
+
+const volunteerTitle =
+    document.querySelector("#volunteer-active-title");
+
+const volunteerOrg =
+    document.querySelector("#volunteer-active-org");
+
+const volunteerPreviousPreview =
+    document.querySelector(".volunteer-preview-prev");
+
+const volunteerNextPreview =
+    document.querySelector(".volunteer-preview-next");
+
+const volunteerDots =
+    document.querySelector(".volunteer-dots");
+
+const volunteerCounter =
+    document.querySelector(".volunteer-counter");
+
+
+/* CREATE NAVIGATION DOTS */
+
+volunteerPhotos.forEach((photo, index) => {
+
+    const dot = document.createElement("button");
+
+    dot.type = "button";
+    dot.className = "volunteer-dot";
+
+    dot.setAttribute(
+        "aria-label",
+        `Show ${photo.title}`
+    );
+
+    dot.addEventListener("click", () => {
+
+        volunteerIndex = index;
+
+        updateVolunteerCarousel();
+
+    });
+
+    volunteerDots.appendChild(dot);
+
+});
+
+
+/* UPDATE THE DISPLAYED PHOTOGRAPH */
+
+function updateVolunteerCarousel() {
+
+    const current = volunteerPhotos[volunteerIndex];
+
+    const previousIndex =
+        (volunteerIndex - 1 + volunteerPhotos.length) %
+        volunteerPhotos.length;
+
+    const nextIndex =
+        (volunteerIndex + 1) %
+        volunteerPhotos.length;
+
+    const previous = volunteerPhotos[previousIndex];
+    const next = volunteerPhotos[nextIndex];
+
+
+    /* MAIN IMAGE */
+
+    if (current.image) {
+
+        volunteerImage.src = current.image;
+        volunteerImage.alt = current.title;
+
+        volunteerImage.hidden = false;
+        volunteerPlaceholder.hidden = true;
+
+    } else {
+
+        volunteerImage.removeAttribute("src");
+
+        volunteerImage.hidden = true;
+        volunteerPlaceholder.hidden = false;
+
+    }
+
+
+    /* EVENT INFORMATION */
+
+    volunteerTitle.textContent = current.title;
+
+    volunteerOrg.textContent = current.organization;
+
+
+    /* PREVIOUS IMAGE PREVIEW */
+
+    volunteerPreviousPreview.style.backgroundImage =
+        previous.image
+            ? `url("${encodeURI(previous.image)}")`
+            : "none";
+
+
+    /* NEXT IMAGE PREVIEW */
+
+    volunteerNextPreview.style.backgroundImage =
+        next.image
+            ? `url("${encodeURI(next.image)}")`
+            : "none";
+
+
+    /* PHOTO COUNTER */
+
+    volunteerCounter.textContent =
+        `${volunteerIndex + 1} / ${volunteerPhotos.length}`;
+
+
+    /* ACTIVE NAVIGATION DOT */
+
+    document.querySelectorAll(".volunteer-dot")
+        .forEach((dot, index) => {
+
+            const active = index === volunteerIndex;
+
+            dot.classList.toggle("active", active);
+
+            dot.setAttribute(
+                "aria-pressed",
+                String(active)
+            );
+
+        });
+
+}
+
+
+/* CHANGE PHOTOGRAPH */
+
+function moveVolunteer(direction) {
+
+    volunteerIndex =
+        (volunteerIndex + direction + volunteerPhotos.length) %
+        volunteerPhotos.length;
+
+    updateVolunteerCarousel();
+
+}
+
+
+/* PREVIOUS BUTTON */
+
+document.querySelector(".volunteer-prev")
+    .addEventListener("click", () => {
+
+        moveVolunteer(-1);
+
+    });
+
+
+/* NEXT BUTTON */
+
+document.querySelector(".volunteer-next")
+    .addEventListener("click", () => {
+
+        moveVolunteer(1);
+
+    });
+
+
+/* KEYBOARD NAVIGATION */
+
+document.querySelector(".volunteer-carousel")
+    .addEventListener("keydown", (event) => {
+
+        if (
+            event.key === "ArrowLeft" ||
+            event.key === "ArrowRight"
+        ) {
+
+            event.preventDefault();
+
+            moveVolunteer(
+                event.key === "ArrowLeft" ? -1 : 1
+            );
+
+        }
+
+    });
+
+
+/* MOBILE SWIPE NAVIGATION */
+
+let volunteerTouchStartX = null;
+
+const volunteerStage =
+    document.querySelector(".volunteer-stage");
+
+
+volunteerStage.addEventListener(
+    "touchstart",
+    (event) => {
+
+        volunteerTouchStartX =
+            event.changedTouches[0].screenX;
+
+    },
+    { passive: true }
+);
+
+
+volunteerStage.addEventListener(
+    "touchend",
+    (event) => {
+
+        if (volunteerTouchStartX === null) return;
+
+        const difference =
+            event.changedTouches[0].screenX -
+            volunteerTouchStartX;
+
+        if (Math.abs(difference) >= 50) {
+
+            moveVolunteer(
+                difference < 0 ? 1 : -1
+            );
+
+        }
+
+        volunteerTouchStartX = null;
+
+    },
+    { passive: true }
+);
+
+
+/* INITIALIZE CAROUSEL */
+
+updateVolunteerCarousel();
+    
+    </script>
+  </body>
+</html>

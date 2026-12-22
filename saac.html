@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Student-Athlete Advisory Committee | Elicia Bryant</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      /* TEXT-ONLY LEADERSHIP INTRODUCTION */
+
+      .saac-intro {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: center;
+        gap: 55px;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 70px 4%;
+      }
+
+      .saac-intro-content {
+        max-width: 500px;
+      }
+
+      .saac-logo {
+        display: block;
+        width: 120px;
+        height: 120px;
+        object-fit: contain;
+        margin-bottom: 18px;
+        filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.2));
+      }
+
+      .saac-label {
+        color: var(--cyan-700);
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+      }
+
+      .saac-intro h1 {
+        color: var(--gray-900);
+        font-size: clamp(2.5rem, 4vw, 4rem);
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -1.5px;
+        margin-bottom: 20px;
+      }
+
+      .saac-role {
+        color: var(--cyan-700);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+
+      .saac-divider {
+        width: 70px;
+        height: 3px;
+        background: var(--cyan-400);
+        border-radius: 5px;
+        margin: 25px 0;
+      }
+
+      .saac-description {
+        max-width: 500px;
+        color: var(--gray-900);
+        font-size: 1.05rem;
+        line-height: 1.8;
+      }
+
+      .saac-spotlight {
+        background: linear-gradient(
+          145deg,
+          var(--midnight-navy),
+          var(--gray-900)
+        );
+        color: var(--white);
+        padding: 35px;
+        border-radius: 20px;
+        border: 1px solid rgba(34, 211, 238, 0.4);
+        box-shadow: 0 15px 40px rgba(15, 23, 42, 0.18);
+      }
+
+      .saac-spotlight-label {
+        color: var(--cyan-400);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 25px;
+      }
+
+      .saac-spotlight h2 {
+        color: var(--white);
+        font-size: 1.6rem;
+        line-height: 1.3;
+        margin-bottom: 25px;
+      }
+
+      .saac-spotlight-list {
+        list-style: none;
+        padding: 0;
+      }
+
+      .saac-spotlight-list li {
+        padding: 15px 0;
+        border-bottom: 1px solid rgba(34, 211, 238, 0.2);
+        font-size: 1rem;
+        line-height: 1.5;
+      }
+
+      .saac-spotlight-list li:last-child {
+        border-bottom: none;
+      }
+
+      .saac-spotlight-list li::before {
+        content: "✦";
+        color: var(--cyan-400);
+        margin-right: 12px;
+      }
+
+      /* =====================================
+           SAAC PHOTO GALLERY
+        ===================================== */
+
+      .saac-gallery {
+        columns: 3;
+        column-gap: 18px;
+      }
+
+      .saac-gallery img {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin: 0;
+        border-radius: 15px;
+
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+
+        transition: filter 0.3s ease;
+      }
+
+      .saac-photo {
+        position: relative;
+        margin: 0 0 18px;
+        overflow: hidden;
+        border-radius: 15px;
+        break-inside: avoid;
+      }
+
+      .saac-photo figcaption {
+        position: absolute;
+        inset: auto 0 0;
+        padding: 45px 16px 16px;
+        color: var(--white);
+        font-size: 0.95rem;
+        font-weight: 600;
+        line-height: 1.4;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+        opacity: 0;
+        transform: translateY(8px);
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease;
+      }
+
+      .saac-photo:hover img,
+      .saac-photo:focus-within img {
+        filter: brightness(0.55);
+      }
+
+      .saac-photo:hover figcaption,
+      .saac-photo:focus-within figcaption {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 900px) {
+        .saac-intro {
+          grid-template-columns: 1fr;
+          gap: 35px;
+          padding: 60px 6%;
+        }
+
+        .saac-intro-content {
+          max-width: 650px;
+        }
+
+        .saac-spotlight {
+          max-width: 650px;
+          width: 100%;
+          margin: 0 auto;
+        }
+
+        .saac-gallery {
+          columns: 2;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .saac-gallery {
+          columns: 1;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .saac-intro {
+          padding: 60px 6%;
+        }
+
+        .saac-logo {
+          width: 105px;
+          height: 105px;
+        }
+
+        .saac-spotlight {
+          padding: 25px;
+        }
+
+        .saac-intro h1 {
+          font-size: clamp(2.3rem, 9vw, 3rem);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .saac-gallery img,
+        .saac-photo figcaption {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!--
+      The SAAC page presents the role, purpose, personal motivation, impact,
+      skills, event highlights, photo gallery, and portfolio return link.
+    -->
+    <!-- SPLIT-SCREEN INTRODUCTION -->
+
+    <section class="saac-intro">
+      <div class="saac-intro-content">
+        <img
+          src="assets/leadership/SAAC/SAACLogo.svg"
+          alt="Leadership Experience"
+          class="saac-logo"
+        />
+
+        <p class="saac-label">Leadership Experience</p>
+
+        <h1>Student-Athlete Advisory Committee</h1>
+
+        <p class="saac-role">Vice President | 2024–2027</p>
+        <div class="saac-divider"></div>
+        <p class="saac-description">
+          Enhance the total student-athlete experience at Winston-Salem State
+          University by promoting equitable opportunities for student-athletes,
+          amplifying the RAMILY atmosphere, and advocating for the well-being of
+          student-athletes.
+        </p>
+        <a
+          class="organization-instagram-link"
+          href="https://www.instagram.com/wssusaac/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Instagram: @wssusaac
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <!-- LEADERSHIP SPOTLIGHT CARD -->
+
+      <div class="saac-spotlight">
+        <p class="saac-spotlight-label">Leadership Spotlight</p>
+        <h2>Serving Student-Athletes Beyond the Field</h2>
+        <ul class="saac-spotlight-list">
+          <li>Student-Athlete Advocacy</li>
+          <li>Campus and Conference Representation</li>
+          <li>Community Engagement</li>
+          <li>Leadership and Collaboration</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================================
+         MISSION
+    ===================================== -->
+
+    <section class="organization-section">
+      <h2>Our Mission</h2>
+
+      <p>
+        The Student-Athlete Advisory Committee serves as a voice for
+        student-athletes by promoting their interests, supporting their
+        well-being, and encouraging meaningful involvement within the university
+        community. Through collaboration, advocacy, and leadership, SAAC works
+        to strengthen the student-athlete experience both inside and outside
+        athletics.
+      </p>
+    </section>
+
+    <!-- =====================================
+         REASON FOR JOINING SAAC
+    ===================================== -->
+
+    <section class="organization-section">
+      <h2>Why I Joined SAAC</h2>
+
+      <p>
+        I joined the Student-Athlete Advisory Committee because I believe
+        student-athletes deserve to have their voices heard, their experiences
+        valued, and their well-being prioritized. As a student-athlete, I
+        understand the importance of balancing academic responsibilities,
+        athletic commitments, and personal growth. I wanted to contribute to an
+        environment where student-athletes feel supported, represented, and
+        empowered both within and beyond their respective sports.
+      </p>
+    </section>
+
+    <!-- =====================================
+         IMPACT
+    ===================================== -->
+
+    <section class="organization-section">
+      <h2>My Impact</h2>
+
+      <div class="impact-grid">
+        <div class="impact-card">Student-Athlete Advocacy</div>
+
+        <div class="impact-card">Leadership and Representation</div>
+
+        <div class="impact-card">Student-Athlete Well-Being</div>
+
+        <div class="impact-card">Campus Engagement</div>
+
+        <div class="impact-card">Team Collaboration</div>
+
+        <div class="impact-card">Community Involvement</div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         SKILLS DEVELOPED
+    ===================================== -->
+
+    <section class="organization-section">
+      <h2>Skills Developed</h2>
+
+      <div class="skills">
+        <span>Leadership</span>
+        <span>Advocacy</span>
+        <span>Communication</span>
+        <span>Teamwork</span>
+        <span>Public Speaking</span>
+        <span>Collaboration</span>
+        <span>Decision-Making</span>
+        <span>Problem-Solving</span>
+        <span>Event Planning</span>
+        <span>Student Representation</span>
+      </div>
+    </section>
+
+    <!-- =====================================
+         EVENT HIGHLIGHTS
+    ===================================== -->
+
+    <section class="organization-section">
+      <h2>Event Highlights</h2>
+
+      <div class="impact-grid">
+        <div class="impact-card">Student-Athlete Engagement</div>
+
+        <div class="impact-card">Campus Initiatives</div>
+
+        <div class="impact-card">Community Outreach</div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         GALLERY
+    ===================================== -->
+
+    <section class="organization-section">
+      <h2>Gallery</h2>
+
+      <div class="saac-gallery">
+        <figure class="saac-photo">
+          <img
+            src="assets/leadership/SAAC/SAAC-AthleteCafeTakeOver; Nov4-2026.jpeg"
+            alt="Cafe Takeover event hosted by SAAC"
+            loading="lazy"
+          />
+          <figcaption>Cafe Takeover: Serving with SAAC</figcaption>
+        </figure>
+
+        <figure class="saac-photo">
+          <img
+            src="assets/leadership/SAAC/SAAC-DiggsElem03-31-25.jpg"
+            alt="SAAC Week: Reading Day at Diggs Lathem Elementary School"
+            loading="lazy"
+          />
+          <figcaption>
+            SAAC Week: Reading Day at Diggs Lathem Elementary School
+          </figcaption>
+        </figure>
+
+        <figure class="saac-photo">
+          <img
+            src="assets/leadership/SAAC/SAAC-From the Locker Room to the Boardroom Alumni Panel.png"
+            alt="From the Locker Room to the Boardroom Alumni Panel event"
+            loading="lazy"
+          />
+          <figcaption>
+            From the Locker Room to the Boardroom Alumni Panel
+          </figcaption>
+        </figure>
+
+        <figure class="saac-photo">
+          <img
+            src="assets/leadership/SAAC/SAAC-MentalHealthAwarenessWalk; Nov3-2026.png"
+            alt="Mental Health Awareness Walk event"
+            loading="lazy"
+          />
+          <figcaption>Mental Health Awareness Walk</figcaption>
+        </figure>
+
+        <figure class="saac-photo">
+          <img
+            src="assets/leadership/SAAC/SAAC-Baltimore.jpeg"
+            alt="2025 CIAA Career Expo"
+            loading="lazy"
+          />
+          <figcaption>2025 CIAA Career Expo</figcaption>
+        </figure>
+
+        <figure class="saac-photo">
+          <img
+            src="assets/leadership/SAAC/SAAC-ElementaryRead.jpeg"
+            alt="SAAC Week: Elementary Reading Event"
+            loading="lazy"
+          />
+          <figcaption>
+            SAAC Week — Diggs Lathem Elementary Reading Day
+          </figcaption>
+        </figure>
+
+        <figure class="saac-photo">
+          <img
+            src="assets/leadership/SAAC/SAAC-NWSD.jpeg"
+            alt="SAAC National Girls and Women in Sports Day Appreciation Post"
+            loading="lazy"
+          />
+          <figcaption>
+            National Girls and Women in Sports Day Appreciation Post
+          </figcaption>
+        </figure>
+
+        <figure class="saac-photo">
+          <img
+            src="assets\leadership\SAAC\SAAC-UAHeadquarters.jpeg"
+            alt="Under Armour Headquarters visit as SAAC Vice President"
+            loading="lazy"
+          />
+          <figcaption>Under Armour Headquarters</figcaption>
+        </figure>
+
+        <figure class="saac-photo">
+          <img
+            src="assets\leadership\SAAC\SAAC-UnityWalkFlyer.jpeg"
+            alt="SAAC Walk for Mental Health Awareness event flyer"
+            loading="lazy"
+          />
+          <figcaption>SAAC Walk for Mental Health Awareness Flyer</figcaption>
+        </figure>
+
+        <figure class="saac-photo">
+          <img
+            src="assets/leadership/SAAC/SAAC-2024Elect.jpeg"
+            alt="SAAC Executive Board Election flyer"
+            loading="lazy"
+          />
+          <figcaption>SAAC Week: 2024 Election</figcaption>
+        </figure>
+
+        <figure class="saac-photo">
+          <img
+            src="assets\leadership\SAAC\SAACweek-DunkAthlete.jpeg"
+            alt="SAAC Week: Dunk an Athlete event"
+            loading="lazy"
+          />
+          <figcaption>SAAC Week — Dunk an Athlete</figcaption>
+        </figure>
+
+        <figure class="saac-photo">
+          <img
+            src="assets\leadership\SAAC\SAACwellnessKit.jpeg"
+            alt="SAAC Wellness Kit event"
+            loading="lazy"
+          />
+          <figcaption>SAAC Wellness Kit Event</figcaption>
+        </figure>
+
+        <figure class="saac-photo">
+          <img
+            src="assets/leadership/SAAC/SAAC-Smitty07-24-25.jpg"
+            alt="Smitty's Project Boot Camp"
+            loading="lazy"
+          />
+          <figcaption>
+            Smitty's Project Boot Camp: Reading Literacy Initiative
+          </figcaption>
+        </figure>
+
+        <figure class="saac-photo">
+          <img
+            src="assets\leadership\SAAC\SAAC-CIAAHQ.jpeg"
+            alt="SAAC trip to CIAA Headquarters"
+            loading="lazy"
+          />
+          <figcaption>CIAA Headquarters</figcaption>
+        </figure>
+
+        <figure class="saac-photo">
+          <img
+            src="assets\leadership\SAAC\SAAC-SmittyProjectMeet.jpeg"
+            alt="Smitty's Project: Donnie Shell"
+            loading="lazy"
+          />
+          <figcaption>Smitty's Project — Donnie Shell</figcaption>
+        </figure>
+
+        <figure class="saac-photo">
+          <img
+            src="assets\leadership\SAAC\SAAC-SmittyProject.jpeg"
+            alt="Smitty's Project: Boot Camp Photo"
+            loading="lazy"
+          />
+          <figcaption>
+            Smitty's Project Boot Camp: Ram Representation
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- =====================================
+         RETURN TO PORTFOLIO
+    ===================================== -->
+
+    <section class="organization-section back-section">
+      <a href="index.html" class="back-button"> ← Return to Portfolio </a>
+    </section>
+  </body>
+</html>

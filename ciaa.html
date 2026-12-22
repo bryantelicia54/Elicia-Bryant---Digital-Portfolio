@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>CIAA SAAC | Elicia Bryant</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      /* =====================================
+           CIAA EDITORIAL INTRODUCTION
+        ===================================== */
+
+      .ciaa-intro {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        align-items: center;
+        gap: 40px;
+
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 80px 6%;
+      }
+
+      .ciaa-intro-content {
+        max-width: 600px;
+      }
+
+      .ciaa-logo {
+        display: block;
+        width: 150px;
+        max-width: 100%;
+        height: auto;
+
+        margin-bottom: 25px;
+
+        filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.2));
+      }
+
+      .ciaa-label {
+        color: var(--cyan-700);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+      }
+
+      .ciaa-intro h1 {
+        color: var(--gray-900);
+        font-size: clamp(2.5rem, 4.5vw, 4rem);
+        line-height: 1.1;
+        letter-spacing: -1.5px;
+        margin-bottom: 20px;
+      }
+
+      .ciaa-role {
+        color: var(--cyan-700);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+
+      .ciaa-divider {
+        width: 70px;
+        height: 3px;
+        background: var(--cyan-400);
+        border-radius: 5px;
+        margin: 25px 0;
+      }
+
+      .ciaa-description {
+        font-size: 1.05rem;
+        line-height: 1.8;
+      }
+
+      .ciaa-featured-image {
+        width: 100%;
+        overflow: hidden;
+        border-radius: 24px;
+        border: 2px solid rgba(34, 211, 238, 0.45);
+        box-shadow:
+          0 24px 55px rgba(15, 23, 42, 0.22),
+          0 0 30px rgba(34, 211, 238, 0.12);
+      }
+
+      .ciaa-featured-image img {
+        display: block;
+        width: 100%;
+        height: clamp(420px, 38vw, 560px);
+        object-fit: cover;
+        object-position: center;
+      }
+
+      /* =====================================
+           CIAA GALLERY
+        ===================================== */
+
+      .ciaa-gallery {
+        columns: 3;
+        column-gap: 18px;
+      }
+
+      .ciaa-gallery-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 15px;
+        margin-bottom: 18px;
+        break-inside: avoid;
+
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+      }
+
+      .ciaa-gallery-item img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .ciaa-gallery-overlay {
+        position: absolute;
+        inset: 0;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+
+        padding: 20px;
+
+        background: linear-gradient(
+          to top,
+          rgba(11, 17, 32, 0.95),
+          rgba(11, 17, 32, 0.15)
+        );
+
+        opacity: 0;
+        visibility: hidden;
+
+        transition:
+          opacity 0.3s ease,
+          visibility 0.3s ease;
+      }
+
+      .ciaa-gallery-item:hover .ciaa-gallery-overlay,
+      .ciaa-gallery-item:focus-within .ciaa-gallery-overlay {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .ciaa-gallery-overlay h3 {
+        color: var(--cyan-400);
+        font-size: 1.2rem;
+        margin-bottom: 8px;
+      }
+
+      .ciaa-gallery-overlay p {
+        color: var(--slate-100);
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+
+      /* =====================================
+           RESPONSIVE DESIGN
+        ===================================== */
+
+      @media (max-width: 900px) {
+        .ciaa-intro {
+          grid-template-columns: 1fr;
+          gap: 35px;
+          padding: 60px 8%;
+        }
+
+        .ciaa-featured-image {
+          max-width: 650px;
+          margin: 0 auto;
+        }
+
+        .ciaa-featured-image img {
+          height: clamp(340px, 70vw, 520px);
+        }
+
+        .ciaa-gallery {
+          columns: 2;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .ciaa-featured-image img {
+          height: 320px;
+        }
+
+        .ciaa-gallery {
+          columns: 1;
+        }
+      }
+
+      @media (hover: none) {
+        .ciaa-gallery-overlay {
+          position: relative;
+          opacity: 1;
+          visibility: visible;
+          background: var(--gray-900);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .ciaa-gallery-overlay {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!--
+      This CIAA SAAC page is organized by introduction, mission, personal reason,
+      impact, skills, event highlights, gallery, and portfolio navigation.
+    -->
+    <!-- =====================================
+         EDITORIAL INTRODUCTION
+    ===================================== -->
+
+    <section class="ciaa-intro">
+      <div class="ciaa-intro-content">
+        <img
+          src="assets/leadership/CIAA/CIAA-SAAC-Logo.jpg"
+          alt="Leadership Experience"
+          class="ciaa-logo"
+        />
+
+        <p class="ciaa-label">Leadership Experience</p>
+
+        <h1>Student-Athlete Advisory Committee</h1>
+
+        <p class="ciaa-role">Secretary | 2025–2026</p>
+        <div class="ciaa-divider"></div>
+        <p class="ciaa-description">
+          Managed communications, organized meetings, and supported effective
+          coordination between member institutions.
+        </p>
+        <a
+          class="organization-instagram-link"
+          href="https://www.instagram.com/ciaasaac/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Instagram: @ciaasaac
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="ciaa-featured-image">
+        <img
+          src="assets\leadership\CIAA\CIAASAAC-UAHQ2.jpeg"
+          alt="CIAA SAAC leadership experience"
+        />
+      </div>
+    </section>
+
+    <!-- =====================================
+         MISSION
+    ===================================== -->
+
+    <section class="organization-section">
+      <h2>Our Mission</h2>
+
+      <p>
+        The CIAA Student-Athlete Advisory Committee is dedicated to amplifying
+        the voices of student-athletes across member institutions while
+        promoting leadership, advocacy, collaboration, and community engagement.
+        Through meaningful representation and shared initiatives, CIAA SAAC
+        works to enhance the student-athlete experience, encourage personal and
+        professional development, and strengthen connections throughout the
+        conference.
+      </p>
+    </section>
+
+    <!-- =====================================
+         REASON FOR JOINING CIAA SAAC
+    ===================================== -->
+
+    <section class="organization-section">
+      <h2>Why I Joined CIAA SAAC</h2>
+
+      <p>
+        I joined the CIAA Student-Athlete Advisory Committee because I wanted to
+        extend my commitment to student-athlete advocacy beyond Winston-Salem
+        State University and contribute to meaningful change across the
+        conference. As a student-athlete and campus leader, I recognize the
+        importance of creating spaces where individuals feel heard, represented,
+        and empowered. I wanted to connect with student-athletes from other
+        institutions, exchange perspectives, and collaborate on initiatives that
+        strengthen our collective experiences.
+      </p>
+    </section>
+
+    <!-- =====================================
+         IMPACT
+    ===================================== -->
+
+    <section class="organization-section">
+      <h2>My Impact</h2>
+
+      <div class="impact-grid">
+        <div class="impact-card">Student-Athlete Advocacy</div>
+
+        <div class="impact-card">Conference-Wide Representation</div>
+
+        <div class="impact-card">Communication and Coordination</div>
+
+        <div class="impact-card">Leadership and Collaboration</div>
+
+        <div class="impact-card">Student-Athlete Engagement</div>
+
+        <div class="impact-card">Community Service and Outreach</div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         SKILLS DEVELOPED
+    ===================================== -->
+
+    <section class="organization-section">
+      <h2>Skills Developed</h2>
+
+      <div class="skills">
+        <span>Leadership</span>
+        <span>Communication</span>
+        <span>Organization</span>
+        <span>Meeting Coordination</span>
+        <span>Advocacy</span>
+        <span>Collaboration</span>
+        <span>Professionalism</span>
+        <span>Public Speaking</span>
+        <span>Relationship Building</span>
+        <span>Teamwork</span>
+        <span>Strategic Planning</span>
+        <span>Student Representation</span>
+      </div>
+    </section>
+
+    <!-- =====================================
+         EVENT HIGHLIGHTS
+    ===================================== -->
+
+    <section class="organization-section">
+      <h2>Event Highlights</h2>
+
+      <div class="impact-grid">
+        <div class="impact-card">CIAA SAAC Meetings</div>
+
+        <div class="impact-card">Student-Athlete Leadership Development</div>
+
+        <div class="impact-card">Conference Collaboration</div>
+
+        <div class="impact-card">Community Engagement</div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         CIAA PHOTO GALLERY
+    ===================================== -->
+
+    <section class="organization-section">
+      <h2>Gallery</h2>
+
+      <div class="ciaa-gallery">
+        <div class="ciaa-gallery-item">
+          <img
+            src="assets\leadership\CIAA\CIAASAAC-AthleteSignoff.jpeg"
+            alt="Athlete Signing at Under Armour Headquarters"
+            loading="lazy"
+          />
+
+          <div class="ciaa-gallery-overlay">
+            <h3>Athlete Signing at Under Armour Headquarters</h3>
+          </div>
+        </div>
+
+        <div class="ciaa-gallery-item">
+          <img
+            src="assets\leadership\CIAA\CIAASAAC-FullEboard.jpeg"
+            alt="2025–2026 CIAA SAAC Executive Board"
+            loading="lazy"
+          />
+
+          <div class="ciaa-gallery-overlay">
+            <h3>2025–2026 CIAA SAAC Executive Board</h3>
+          </div>
+        </div>
+
+        <div class="ciaa-gallery-item">
+          <img
+            src="assets\leadership\CIAA\CIAASAAC-LS.jpeg"
+            alt="Leadership Symposium"
+            loading="lazy"
+          />
+
+          <div class="ciaa-gallery-overlay">
+            <h3>Leadership Symposium</h3>
+          </div>
+        </div>
+
+        <div class="ciaa-gallery-item">
+          <img
+            src="assets\leadership\CIAA\CIAASAAC-ReadingChallenge.jpeg"
+            alt="CIAA SAAC and Smitty's Project Reading Challenge"
+            loading="lazy"
+          />
+
+          <div class="ciaa-gallery-overlay">
+            <h3>CIAA SAAC and Smitty's Project: Reading Challenge</h3>
+          </div>
+        </div>
+
+        <div class="ciaa-gallery-item">
+          <img
+            src="assets\leadership\CIAA\CIAASAAC-Sec.jpeg"
+            alt="CIAA SAAC Secretary"
+            loading="lazy"
+          />
+
+          <div class="ciaa-gallery-overlay">
+            <h3>CIAA SAAC Secretary</h3>
+          </div>
+        </div>
+
+        <div class="ciaa-gallery-item">
+          <img
+            src="assets\leadership\CIAA\CIAASAAC-SM.jpeg"
+            alt="CIAA SAAC Community Initiative"
+            loading="lazy"
+          />
+
+          <div class="ciaa-gallery-overlay">
+            <h3>CIAA SAAC Community Initiative</h3>
+          </div>
+        </div>
+
+        <div class="ciaa-gallery-item">
+          <img
+            src="assets\leadership\CIAA\CIAASAAC-SM2.jpeg"
+            alt="Annual Samaritan's Feet Distribution"
+            loading="lazy"
+          />
+
+          <div class="ciaa-gallery-overlay">
+            <h3>Annual Samaritan's Feet Distribution</h3>
+          </div>
+        </div>
+
+        <div class="ciaa-gallery-item">
+          <img
+            src="assets\leadership\CIAA\CIAASAAC-Tryon.jpeg"
+            alt="Product Survey at Under Armour Headquarters"
+            loading="lazy"
+          />
+
+          <div class="ciaa-gallery-overlay">
+            <h3>Product Survey at Under Armour Headquarters</h3>
+          </div>
+        </div>
+
+        <div class="ciaa-gallery-item">
+          <img
+            src="assets\leadership\CIAA\CIAASAAC-UAHQ1.jpeg"
+            alt="CIAA SAAC at Under Armour Headquarters Store"
+            loading="lazy"
+          />
+
+          <div class="ciaa-gallery-overlay">
+            <h3>CIAA SAAC at the Under Armour Headquarters Store</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         RETURN TO PORTFOLIO
+    ===================================== -->
+
+    <section class="organization-section back-section">
+      <a href="index.html" class="back-button"> ← Return to Portfolio </a>
+    </section>
+  </body>
+</html>
