@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Residence Hall Association | Elicia Bryant</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      /* TEXT-ONLY LEADERSHIP INTRODUCTION */
+
+      .rha-intro {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: center;
+        gap: 55px;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 70px 4%;
+      }
+
+      .rha-intro-content {
+        max-width: 500px;
+      }
+
+      .rha-label {
+        color: var(--cyan-700);
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+      }
+
+      .rha-logo {
+        display: block;
+        width: 120px;
+        height: 120px;
+        object-fit: contain;
+        margin-bottom: 18px;
+        filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.2));
+      }
+
+      .rha-intro h1 {
+        color: var(--gray-900);
+        font-size: clamp(2.5rem, 4vw, 4rem);
+        line-height: 1.15;
+        letter-spacing: -1.5px;
+        margin-bottom: 20px;
+      }
+
+      .rha-role {
+        color: var(--cyan-700);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+
+      .rha-divider {
+        width: 70px;
+        height: 3px;
+        background: var(--cyan-400);
+        border-radius: 5px;
+        margin: 25px 0;
+      }
+
+      .rha-description {
+        font-size: 1.05rem;
+        line-height: 1.8;
+        color: var(--gray-900);
+      }
+
+      /* =====================================
+           RHA LEADERSHIP SPOTLIGHT
+        ===================================== */
+
+      .rha-spotlight {
+        background: linear-gradient(
+          145deg,
+          var(--midnight-navy),
+          var(--gray-900)
+        );
+
+        color: var(--white);
+
+        padding: 35px;
+        border-radius: 20px;
+
+        border: 1px solid rgba(34, 211, 238, 0.4);
+
+        box-shadow: 0 15px 40px rgba(15, 23, 42, 0.18);
+      }
+
+      .rha-spotlight-label {
+        color: var(--cyan-400);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 25px;
+      }
+
+      .rha-spotlight h2 {
+        color: var(--white);
+        font-size: 1.6rem;
+        margin-bottom: 25px;
+        line-height: 1.3;
+      }
+
+      .rha-spotlight-list {
+        list-style: none;
+        padding: 0;
+      }
+
+      .rha-spotlight-list li {
+        padding: 15px 0;
+
+        border-bottom: 1px solid rgba(34, 211, 238, 0.2);
+
+        font-size: 1rem;
+        line-height: 1.5;
+      }
+
+      .rha-spotlight-list li:last-child {
+        border-bottom: none;
+      }
+
+      .rha-spotlight-list li::before {
+        content: "✦";
+        color: var(--cyan-400);
+        margin-right: 12px;
+      }
+
+      /* =====================================
+           RESPONSIVE DESIGN
+        ===================================== */
+
+      @media (max-width: 900px) {
+        .rha-intro {
+          grid-template-columns: 1fr;
+          padding: 60px 6%;
+        }
+
+        .rha-intro-content {
+          max-width: 100%;
+        }
+
+        .rha-spotlight {
+          max-width: 650px;
+          width: 100%;
+          margin: 0 auto;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .rha-intro {
+          padding: 60px 6%;
+        }
+
+        .rha-logo {
+          width: 105px;
+          height: 105px;
+        }
+
+        .rha-spotlight {
+          padding: 25px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!--
+      The RHA page explains the role first, then adds the mission, personal reason,
+      impact, skills, event highlights, and a clear return to the portfolio.
+    -->
+    <!-- SPLIT-SCREEN INTRODUCTION -->
+
+    <section class="rha-intro">
+      <div class="rha-intro-content">
+        <img
+          src="assets/leadership/RHA/RHA-Logo.jpg"
+          alt="Leadership Experience"
+          class="rha-logo"
+        />
+
+        <p class="rha-label">Leadership Experience</p>
+
+        <h1>Residence Hall Association</h1>
+
+        <p class="rha-role">National Communications Chair (NCC) | 2023–2024</p>
+        <div class="rha-divider"></div>
+        <p class="rha-description">
+          Represented the interests of residential students while supporting
+          communication, community engagement, and initiatives that strengthen
+          the on-campus living experience at Winston-Salem State University.
+        </p>
+        <a
+          class="organization-instagram-link"
+          href="https://www.instagram.com/rha_1892/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Instagram: @rha_1892
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <!-- LEADERSHIP SPOTLIGHT CARD -->
+
+      <div class="rha-spotlight">
+        <p class="rha-spotlight-label">Leadership Spotlight</p>
+        <h2>Building Community Through Communication</h2>
+        <ul class="rha-spotlight-list">
+          <li>Student Representation</li>
+          <li>Communication &amp; Coordination</li>
+          <li>Residential Community Engagement</li>
+          <li>Student Advocacy</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================================
+         MISSION
+    ===================================== -->
+
+    <section class="organization-section">
+      <h2>Our Mission</h2>
+
+      <p>
+        The Residence Hall Association (RHA) is a student-led organization
+        dedicated to representing the interests and concerns of students living
+        in university residence halls. Through advocacy, leadership, and
+        community engagement, RHA strives to create a welcoming residential
+        environment where students feel supported, connected, and empowered. By
+        encouraging student involvement and promoting communication between
+        residents and campus leadership, RHA works to strengthen the overall
+        residential experience at Winston-Salem State University.
+      </p>
+    </section>
+
+    <!-- =====================================
+         REASON FOR JOINING RHA
+    ===================================== -->
+
+    <section class="organization-section">
+      <h2>Why I Joined RHA</h2>
+
+      <p>
+        I joined the Residence Hall Association because I believe that a
+        student's living environment plays an important role in their overall
+        college experience. Adjusting to campus life can be challenging, and I
+        wanted to contribute to an environment where residential students feel
+        welcome, heard, and connected to their university community.
+      </p>
+    </section>
+
+    <!-- =====================================
+         IMPACT
+    ===================================== -->
+
+    <section class="organization-section">
+      <h2>My Impact</h2>
+
+      <div class="impact-grid">
+        <div class="impact-card">Residential Student Advocacy</div>
+
+        <div class="impact-card">Communication & Coordination</div>
+
+        <div class="impact-card">Student Representation</div>
+
+        <div class="impact-card">Community Building</div>
+
+        <div class="impact-card">Student Engagement</div>
+
+        <div class="impact-card">Leadership & Collaboration</div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         SKILLS DEVELOPED
+    ===================================== -->
+
+    <section class="organization-section">
+      <h2>Skills Developed</h2>
+
+      <div class="skills">
+        <span>Leadership</span>
+
+        <span>Communication</span>
+
+        <span>Student Advocacy</span>
+
+        <span>Organization</span>
+
+        <span>Teamwork</span>
+
+        <span>Collaboration</span>
+
+        <span>Relationship Building</span>
+
+        <span>Public Speaking</span>
+
+        <span>Problem-Solving</span>
+
+        <span>Community Engagement</span>
+
+        <span>Event Coordination</span>
+
+        <span>Professionalism</span>
+      </div>
+    </section>
+
+    <!-- =====================================
+         EVENT HIGHLIGHTS
+    ===================================== -->
+
+    <section class="organization-section">
+      <h2>Event Highlights</h2>
+
+      <div class="impact-grid">
+        <div class="impact-card">Residential Community Engagement</div>
+
+        <div class="impact-card">Student Leadership Activities</div>
+
+        <div class="impact-card">Residence Hall Initiatives</div>
+
+        <div class="impact-card">Student Advocacy & Representation</div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         RETURN TO PORTFOLIO
+    ===================================== -->
+
+    <section class="organization-section back-section">
+      <a href="index.html" class="back-button"> ← Return to Portfolio </a>
+    </section>
+  </body>
+</html>

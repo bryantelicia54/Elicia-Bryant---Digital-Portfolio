@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>WSSU Legacy Leaders | Elicia Bryant</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      /* =====================================
+           LEGACY LEADERS PAGE FORMAT
+        ===================================== */
+
+      .legacy-intro {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 65px 8% 35px;
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(300px, 1.05fr);
+        align-items: center;
+        column-gap: 36px;
+        text-align: left;
+      }
+
+      .legacy-featured-image {
+        grid-column: 2;
+        grid-row: 1 / span 7;
+        min-width: 0;
+        align-self: stretch;
+        display: flex;
+      }
+
+      .legacy-featured-image img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-height: 470px;
+        object-fit: cover;
+        border-radius: 22px;
+        border: 3px solid rgba(34, 211, 238, 0.45);
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+      }
+
+      .legacy-label {
+        color: var(--cyan-700);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+
+      .legacy-intro h1 {
+        color: var(--gray-900);
+        font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+        line-height: 1.1;
+        letter-spacing: -1.5px;
+        margin-bottom: 12px;
+      }
+
+      .legacy-role {
+        color: var(--cyan-700);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+
+      .legacy-logo {
+        display: block;
+        width: 105px;
+        height: auto;
+        margin: 0 0 14px;
+        filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.25));
+      }
+
+      .legacy-divider {
+        width: 75px;
+        height: 3px;
+        background: var(--cyan-400);
+        border-radius: 5px;
+        margin: 16px 0;
+      }
+
+      .legacy-description {
+        max-width: 520px;
+        margin: 0;
+        font-size: 1.05rem;
+        line-height: 1.75;
+      }
+
+      /* Match the standard portfolio content and card layout. */
+
+      .organization-section {
+        max-width: 1100px;
+      }
+
+      .organization-section h2 {
+        margin-bottom: 20px;
+      }
+
+      .impact-grid {
+        margin-top: 22px;
+      }
+
+      .skills {
+        margin-top: 20px;
+      }
+
+      /* =====================================
+           LEGACY LEADERS GALLERY
+        ===================================== */
+
+      .legacy-gallery {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .legacy-gallery-item {
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 4 / 3;
+        border-radius: 15px;
+        margin: 0;
+
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+      }
+
+      .legacy-gallery-item img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .legacy-gallery-overlay {
+        position: absolute;
+        inset: 0;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+
+        padding: 20px;
+
+        background: linear-gradient(
+          to top,
+          rgba(11, 17, 32, 0.95),
+          rgba(11, 17, 32, 0.15)
+        );
+
+        opacity: 0;
+        visibility: hidden;
+
+        transition:
+          opacity 0.3s ease,
+          visibility 0.3s ease;
+      }
+
+      .legacy-gallery-item:hover .legacy-gallery-overlay,
+      .legacy-gallery-item:focus-within .legacy-gallery-overlay {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .legacy-gallery-overlay h3 {
+        color: var(--cyan-400);
+        font-size: 1.2rem;
+        margin-bottom: 8px;
+      }
+
+      .legacy-gallery-overlay p {
+        color: var(--slate-100);
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+
+      @media (max-width: 900px) {
+        .legacy-intro {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+
+        .legacy-featured-image {
+          grid-row: auto;
+          margin-bottom: 30px;
+        }
+
+        .legacy-logo,
+        .legacy-divider {
+          margin-left: auto;
+          margin-right: auto;
+        }
+
+        .legacy-description {
+          margin: 0 auto;
+        }
+
+        .legacy-gallery {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 600px) {
+        .legacy-intro {
+          padding: 45px 6% 25px;
+        }
+
+        .legacy-gallery {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (hover: none) {
+        .legacy-gallery-overlay {
+          position: relative;
+          opacity: 1;
+          visibility: visible;
+          background: var(--gray-900);
+        }
+
+        .legacy-gallery-item {
+          aspect-ratio: auto;
+        }
+
+        .legacy-gallery-item img {
+          height: auto;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .legacy-gallery-overlay {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!--
+      The Legacy Leader page groups the role introduction, mission, personal story,
+      impact, skills, events, gallery, and return link into separate sections.
+    -->
+    <!-- =====================================
+         PHOTO-FIRST INTRODUCTION
+    ===================================== -->
+
+    <section class="legacy-intro">
+      <div class="legacy-featured-image">
+        <img
+          src="assets/leadership/LegacyLeader/LL-LeadershipPhoto1.jpg"
+          alt="Leadership Experience"
+        />
+      </div>
+
+      <img
+        src="assets/leadership/LegacyLeader/LL-Logo.jpg"
+        alt="Leadership Experience"
+        class="legacy-logo"
+      />
+
+      <p class="legacy-label">Leadership Experience</p>
+
+      <h1>WSSU Legacy Leaders</h1>
+
+      <p class="legacy-role">Legacy Leader | 2024–2025</p>
+      <div class="legacy-divider"></div>
+
+      <p class="legacy-description">
+        Serve as a mentor and role model for first-year and transfer students,
+        providing guidance, support, and resources to help them navigate their
+        college experience and achieve academic and personal success.
+      </p>
+      <a
+        class="organization-instagram-link"
+        href="https://www.instagram.com/thewssulegacyleaders/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Instagram: @thewssulegacyleaders
+        <span aria-hidden="true">↗</span>
+      </a>
+    </section>
+
+    <!-- =====================================
+         MISSION
+    ===================================== -->
+
+    <section class="organization-section">
+      <h2>Our Mission</h2>
+
+      <p>
+        WSSU Legacy Leaders are committed to supporting first-year and transfer
+        students as they transition into the university community. Through
+        mentorship, peer guidance, and meaningful connections, Legacy Leaders
+        help students navigate campus life, access resources, and build the
+        confidence needed to succeed academically, socially, and personally.
+      </p>
+    </section>
+
+    <!-- =====================================
+         LEGACY LEADER MOTIVATION
+    ===================================== -->
+
+    <section class="organization-section">
+      <h2>Why I Became a Legacy Leader</h2>
+
+      <p>
+        My motivation for becoming a Legacy Leader came from understanding how
+        overwhelming the transition into college can be, especially when
+        navigating a new environment, building connections, and finding a sense
+        of belonging. I wanted to serve as a mentor and source of encouragement
+        for first-year and transfer students, helping them feel supported,
+        confident, and connected to the WSSU community.
+      </p>
+    </section>
+
+    <!-- =====================================
+         IMPACT
+    ===================================== -->
+
+    <section class="organization-section">
+      <h2>My Impact</h2>
+
+      <div class="impact-grid">
+        <div class="impact-card">First-Year Student Mentorship</div>
+
+        <div class="impact-card">Transfer Student Support</div>
+
+        <div class="impact-card">Peer Guidance and Leadership</div>
+
+        <div class="impact-card">Student Resource Awareness</div>
+
+        <div class="impact-card">Building Campus Connections</div>
+
+        <div class="impact-card">Supporting Student Success</div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         SKILLS DEVELOPED
+    ===================================== -->
+
+    <section class="organization-section">
+      <h2>Skills Developed</h2>
+
+      <div class="skills">
+        <span>Leadership</span>
+        <span>Mentorship</span>
+        <span>Communication</span>
+        <span>Peer Support</span>
+        <span>Problem-Solving</span>
+        <span>Relationship Building</span>
+        <span>Adaptability</span>
+        <span>Teamwork</span>
+        <span>Student Engagement</span>
+        <span>Resource Navigation</span>
+      </div>
+    </section>
+
+    <!-- =====================================
+         EVENT HIGHLIGHTS
+    ===================================== -->
+
+    <section class="organization-section">
+      <h2>Event Highlights</h2>
+
+      <div class="impact-grid">
+        <div class="impact-card">First-Year Student Engagement</div>
+
+        <div class="impact-card">Peer Mentorship Activities</div>
+
+        <div class="impact-card">Campus Community Building</div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         LEGACY LEADERS GALLERY
+    ===================================== -->
+
+    <section class="organization-section">
+      <h2>Gallery</h2>
+
+      <div class="legacy-gallery">
+        <div class="legacy-gallery-item">
+          <img
+            src="assets/leadership/LegacyLeader/LL-Gaines1.JPG"
+            alt="Ramdition - Hyping Up Incoming Students and Transfers"
+            loading="lazy"
+          />
+
+          <div class="legacy-gallery-overlay">
+            <h3>Ramdition</h3>
+
+            <p>Hyping up incoming students and transfers.</p>
+          </div>
+        </div>
+
+        <div class="legacy-gallery-item">
+          <img
+            src="assets/leadership/LegacyLeader/LL-Gaines2.JPG"
+            alt="Ramdition: Final Ramdition Day Before the Archway Ceremony"
+            loading="lazy"
+          />
+
+          <div class="legacy-gallery-overlay">
+            <h3>Ramdition</h3>
+
+            <p>Final Ramdition Day Before the Archway Ceremony.</p>
+          </div>
+        </div>
+
+        <div class="legacy-gallery-item">
+          <img
+            src="assets\leadership\LegacyLeader\LL-Ramdition.JPG"
+            alt="Archway Ceremony - Transition from Lambs to Rams"
+            loading="lazy"
+          />
+
+          <div class="legacy-gallery-overlay">
+            <h3>Archway Ceremony</h3>
+
+            <p>Transition from Lambs to Rams.</p>
+          </div>
+        </div>
+
+        <div class="legacy-gallery-item">
+          <img
+            src="assets/leadership/LegacyLeader/LL-KidsMentorship.jpg"
+            alt="Legacy Leader's Mentees"
+            loading="lazy"
+          />
+
+          <div class="legacy-gallery-overlay">
+            <h3>Archway Ceremony Day</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         RETURN TO PORTFOLIO
+    ===================================== -->
+
+    <section class="organization-section back-section">
+      <a href="index.html" class="back-button"> ← Return to Portfolio </a>
+    </section>
+  </body>
+</html>

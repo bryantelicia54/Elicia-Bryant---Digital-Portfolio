@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>WSSU Campus Ambassadors | Elicia Bryant</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      /* CAMPUS AMBASSADOR SPLIT-SCREEN INTRODUCTION */
+
+      .ambassador-intro {
+        display: grid;
+        grid-template-columns: minmax(300px, 0.78fr) minmax(480px, 1.22fr);
+        align-items: center;
+        gap: 35px;
+
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 70px 4%;
+      }
+
+      .ambassador-intro-text {
+        max-width: 500px;
+      }
+
+      .ambassador-logo {
+        display: block;
+        width: 120px;
+        height: 120px;
+        object-fit: contain;
+        margin-bottom: 18px;
+      }
+
+      .ambassador-label {
+        color: var(--cyan-700);
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+      }
+
+      .ambassador-intro h1 {
+        color: var(--gray-900);
+        font-size: clamp(2.5rem, 4vw, 4rem);
+        line-height: 1.15;
+        letter-spacing: -1.5px;
+        margin-bottom: 20px;
+      }
+
+      .ambassador-role {
+        color: var(--cyan-700);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+
+      .ambassador-description {
+        font-size: 1.05rem;
+        line-height: 1.8;
+        color: var(--gray-900);
+      }
+
+      /* TWO-PHOTO LAYOUT */
+
+      .ambassador-photos {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        align-items: center;
+        width: 100%;
+      }
+
+      .ambassador-photos img {
+        display: block;
+        width: 100%;
+        height: clamp(280px, 31vw, 410px);
+        object-fit: cover;
+
+        border-radius: 18px;
+        border: 3px solid rgba(34, 211, 238, 0.45);
+
+        box-shadow: 0 16px 38px rgba(15, 23, 42, 0.22);
+
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .ambassador-photos img:nth-child(2) {
+        height: clamp(300px, 34vw, 440px);
+        transform: translateY(25px);
+      }
+
+      .ambassador-photos img:first-child:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 20px 45px rgba(34, 211, 238, 0.28);
+      }
+
+      .ambassador-photos img:nth-child(2):hover {
+        transform: translateY(17px) scale(1.02);
+        box-shadow: 0 20px 45px rgba(34, 211, 238, 0.28);
+      }
+
+      /* RESPONSIVE DESIGN */
+
+      @media (max-width: 900px) {
+        .ambassador-intro {
+          grid-template-columns: 1fr;
+          gap: 35px;
+          padding: 60px 6%;
+        }
+
+        .ambassador-intro-text {
+          max-width: 650px;
+        }
+
+        .ambassador-logo {
+          width: 105px;
+          height: 105px;
+        }
+
+        .ambassador-photos {
+          max-width: 700px;
+          margin: 0 auto 30px;
+        }
+
+        .ambassador-photos img,
+        .ambassador-photos img:nth-child(2) {
+          height: clamp(220px, 48vw, 350px);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .ambassador-photos {
+          gap: 10px;
+        }
+
+        .ambassador-photos img,
+        .ambassador-photos img:nth-child(2) {
+          height: clamp(180px, 55vw, 260px);
+        }
+
+        .ambassador-photos img:nth-child(2) {
+          transform: translateY(15px);
+        }
+
+        .ambassador-photos img:nth-child(2):hover {
+          transform: translateY(10px) scale(1.02);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .ambassador-photos img {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!--
+      This page introduces the leadership role, then displays the mission,
+      personal motivation, impact, skills, event highlights, and return link.
+    -->
+    <!-- SPLIT-SCREEN INTRODUCTION -->
+
+    <section class="ambassador-intro">
+      <div class="ambassador-intro-text">
+        <img
+          class="ambassador-logo"
+          src="assets/leadership/CampusAmbassador/CA-Logo.jpg"
+          alt="Leadership Experience"
+        />
+
+        <p class="ambassador-label">Leadership Experience</p>
+
+        <h1>WSSU Campus Ambassadors</h1>
+
+        <p class="ambassador-role">Campus Ambassador | 2025–2026</p>
+
+        <p class="ambassador-description">
+          Responsible for representing Winston-Salem State University, its
+          history, attributes, benefits, and services when hosting and welcoming
+          visitors to the campus.
+        </p>
+        <a
+          class="organization-instagram-link"
+          href="https://www.instagram.com/visitwssu/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Instagram: @visitwssu
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <!-- TWO PHOTOGRAPHS -->
+
+      <div class="ambassador-photos">
+        <img
+          src="assets\leadership\CampusAmbassador\CA-GroupPic.jpg"
+          alt="Our Mission"
+          loading="lazy"
+        />
+
+        <img
+          src="assets\leadership\CampusAmbassador\CA-SilentHeadphoneParty.jpg"
+          alt="Why I Became a Campus Ambassador"
+          loading="lazy"
+        />
+      </div>
+    </section>
+
+    <!-- MISSION -->
+
+    <section class="organization-section">
+      <h2>Our Mission</h2>
+
+      <p>
+        WSSU Campus Ambassadors represent Winston-Salem State University by
+        welcoming visitors, introducing them to the campus community, and
+        sharing the university's history, traditions, and opportunities. Through
+        campus tours and meaningful interactions, ambassadors help prospective
+        students, families, and guests feel informed, comfortable, and connected
+        to WSSU.
+      </p>
+    </section>
+
+    <!-- CAMPUS AMBASSADOR MOTIVATION -->
+
+    <section class="organization-section">
+      <h2>Why I Became a Campus Ambassador</h2>
+
+      <p>
+        I decided to become a Campus Ambassador because I wanted to give others
+        the welcoming experience that they deserve. Entering a new environment
+        can be intimidating, especially when you are unfamiliar with the people,
+        surroundings, and expectations. I believe that being welcomed by peers
+        who understand that experience can provide reassurance and a sense of
+        belonging. As a Campus Ambassador, I wanted to help newcomers feel
+        comfortable, supported, and excited about becoming part of the
+        Winston-Salem State University community.
+      </p>
+    </section>
+
+    <!-- IMPACT -->
+
+    <section class="organization-section">
+      <h2>My Impact</h2>
+
+      <div class="impact-grid">
+        <div class="impact-card">Welcoming Campus Visitors</div>
+
+        <div class="impact-card">Guiding Prospective Students and Families</div>
+
+        <div class="impact-card">Sharing WSSU History and Traditions</div>
+
+        <div class="impact-card">Promoting a Welcoming Campus Environment</div>
+
+        <div class="impact-card">Supporting Newcomers</div>
+
+        <div class="impact-card">
+          Representing Winston-Salem State University
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS DEVELOPED -->
+
+    <section class="organization-section">
+      <h2>Skills Developed</h2>
+
+      <div class="skills">
+        <span>Leadership</span>
+        <span>Public Speaking</span>
+        <span>Communication</span>
+        <span>Campus Representation</span>
+        <span>Interpersonal Skills</span>
+        <span>Adaptability</span>
+        <span>Teamwork</span>
+        <span>Visitor Engagement</span>
+        <span>Relationship Building</span>
+        <span>Professionalism</span>
+      </div>
+    </section>
+
+    <!-- EVENT HIGHLIGHTS -->
+
+    <section class="organization-section">
+      <h2>Event Highlights</h2>
+
+      <div class="impact-grid">
+        <div class="impact-card">Campus Tours</div>
+
+        <div class="impact-card">Welcoming Campus Visitors</div>
+
+        <div class="impact-card">Engagement with Prospective Students and Families</div>
+
+        <div class="impact-card">Open House & Admitted Students' Day</div>
+      </div>
+    </section>
+
+    <!-- RETURN TO PORTFOLIO -->
+
+    <section class="organization-section back-section">
+      <a href="index.html" class="back-button"> ← Return to Portfolio </a>
+    </section>
+  </body>
+</html>

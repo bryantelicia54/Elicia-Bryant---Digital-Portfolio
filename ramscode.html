@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>RAMSCode | Elicia Bryant</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      /* RAMSCODE SPLIT-SCREEN INTRODUCTION */
+
+      .ramscode-intro {
+        display: grid;
+        grid-template-columns: minmax(300px, 0.78fr) minmax(480px, 1.22fr);
+        align-items: center;
+        gap: 35px;
+
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 70px 4%;
+      }
+
+      .ramscode-intro-text {
+        max-width: 500px;
+      }
+
+      .ramscode-logo {
+        display: block;
+        width: 120px;
+        height: 120px;
+        object-fit: contain;
+        margin-bottom: 18px;
+        padding: 10px;
+        border-radius: 12px;
+        background: #000;
+      }
+
+      .ramscode-label {
+        color: var(--cyan-700);
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+      }
+
+      .ramscode-intro h1 {
+        color: var(--gray-900);
+        font-size: clamp(2.5rem, 4vw, 4rem);
+        line-height: 1.15;
+        letter-spacing: -1.5px;
+        margin-bottom: 8px;
+      }
+
+      .ramscode-motto {
+        color: var(--cyan-700);
+        font-size: 0.82rem;
+        font-weight: 700;
+        line-height: 1.6;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin: 0 0 20px;
+      }
+
+      .ramscode-role {
+        color: var(--cyan-700);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+
+      .ramscode-timeline {
+        color: var(--gray-900);
+        font-weight: 500;
+      }
+
+      .ramscode-description {
+        font-size: 1.05rem;
+        line-height: 1.8;
+        color: var(--gray-900);
+      }
+
+      /* TWO-PHOTO LAYOUT */
+
+      .ramscode-photos {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        align-items: center;
+        width: 100%;
+      }
+
+      .ramscode-photos img {
+        display: block;
+        width: 100%;
+        height: clamp(280px, 31vw, 410px);
+        object-fit: cover;
+
+        border-radius: 18px;
+        border: 3px solid rgba(34, 211, 238, 0.45);
+
+        box-shadow: 0 16px 38px rgba(15, 23, 42, 0.22);
+
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .ramscode-photos img:nth-child(2) {
+        height: clamp(300px, 34vw, 440px);
+        transform: translateY(25px);
+      }
+
+      .ramscode-photos img:first-child:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 20px 45px rgba(34, 211, 238, 0.28);
+      }
+
+      .ramscode-photos img:nth-child(2):hover {
+        transform: translateY(17px) scale(1.02);
+        box-shadow: 0 20px 45px rgba(34, 211, 238, 0.28);
+      }
+
+      /* RESPONSIVE DESIGN */
+
+      @media (max-width: 900px) {
+        .ramscode-intro {
+          grid-template-columns: 1fr;
+          gap: 35px;
+          padding: 60px 6%;
+        }
+
+        .ramscode-intro-text {
+          max-width: 650px;
+        }
+
+        .ramscode-logo {
+          width: 105px;
+          height: 105px;
+        }
+
+        .ramscode-photos {
+          max-width: 700px;
+          margin: 0 auto 30px;
+        }
+
+        .ramscode-photos img,
+        .ramscode-photos img:nth-child(2) {
+          height: clamp(220px, 48vw, 350px);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .ramscode-photos {
+          gap: 10px;
+        }
+
+        .ramscode-photos img,
+        .ramscode-photos img:nth-child(2) {
+          height: clamp(180px, 55vw, 260px);
+        }
+
+        .ramscode-photos img:nth-child(2) {
+          transform: translateY(15px);
+        }
+
+        .ramscode-photos img:nth-child(2):hover {
+          transform: translateY(10px) scale(1.02);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .ramscode-photos img {
+          transition: none;
+        }
+      }
+
+      /* GALLERY HOVER ACCESSIBILITY */
+
+      .gallery-item:focus-visible {
+        outline: 3px solid var(--cyan-400);
+        outline-offset: 4px;
+      }
+
+      @media (hover: none) {
+        .gallery-item .gallery-overlay {
+          position: relative;
+          opacity: 1;
+          visibility: visible;
+          background: var(--gray-900);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!--
+      This page follows the same clear pattern as the other leadership pages:
+      introduction, mission, personal story, impact, skills, gallery, and return.
+    -->
+    <!-- SPLIT-SCREEN INTRODUCTION -->
+
+    <section class="ramscode-intro">
+      <div class="ramscode-intro-text">
+        <img
+          src="assets/leadership/RAMScode/RAMS-Logo.png"
+          alt="Leadership Experience"
+          class="ramscode-logo"
+        />
+
+        <p class="ramscode-label">Leadership Experience</p>
+
+        <h1>RAMSCode</h1>
+
+        <p class="ramscode-motto">Rise • Achieve • Mentor • Succeed</p>
+        <p class="ramscode-role">Founder &amp; President | 2026–2027</p>
+
+        <p class="ramscode-description">
+          Lead a technology community that helps students build technical
+          skills, confidence, professional readiness, and connections through
+          workshops, mentorship, and hands-on learning opportunities.
+        </p>
+        <a
+          class="organization-instagram-link"
+          href="https://www.instagram.com/ramscode.wssu/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Instagram: @ramscode.wssu
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="ramscode-photos">
+        <img
+          src="assets/leadership/RAMScode/RAMS-FtPhoto1.png"
+          alt="Featured Story"
+          loading="lazy"
+        />
+
+        <img
+          src="assets/leadership/RAMScode/RAMS-FtPhoto2.png"
+          alt="RAMSCode Media Day"
+          loading="lazy"
+        />
+      </div>
+    </section>
+
+    <!-- =====================================
+         MISSION
+    ===================================== -->
+
+    <section class="organization-section">
+      <h2>Our Mission</h2>
+
+      <p>
+        RAMSCode is a student-led technology organization that empowers students
+        to develop technical skills, build professional confidence, serve their
+        community, and create meaningful connections through coding, innovation,
+        mentorship, and hands-on learning opportunities.
+      </p>
+    </section>
+
+    <!-- =====================================
+         RAMSCODE FOUNDING MOTIVATION
+    ===================================== -->
+
+    <section class="organization-section">
+      <h2>Why I Founded RAMSCode</h2>
+
+      <p>
+        I created RAMSCode because I wanted students at Winston-Salem State
+        University to have a welcoming space where they could learn technology
+        and coding regardless of their major or experience level.
+        Many students are interested in technology but do not always know where
+        to start or have opportunities to practice their skills outside the
+        classroom.
+        RAMSCode was created to help students grow professionally, build
+        technical skills, connect with peers, and use technology to make a
+        positive impact on campus and in the community.
+      </p>
+    </section>
+
+    <!-- =====================================
+         IMPACT
+    ===================================== -->
+
+    <section class="organization-section">
+      <h2>My Impact</h2>
+
+      <div class="impact-grid">
+        <div class="impact-card">Technology Workshops</div>
+
+        <div class="impact-card">Professional Development</div>
+
+        <div class="impact-card">Community Service</div>
+
+        <div class="impact-card">Campus Partnerships</div>
+
+        <div class="impact-card">Student Mentorship</div>
+
+        <div class="impact-card">Technology Literacy</div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         SKILLS DEVELOPED
+    ===================================== -->
+
+    <section class="organization-section">
+      <h2>Skills Developed</h2>
+
+      <div class="skills">
+        <span>Leadership</span>
+        <span>Project Management</span>
+        <span>Event Planning</span>
+        <span>Strategic Planning</span>
+        <span>Team Building</span>
+        <span>Mentorship</span>
+        <span>Public Speaking</span>
+        <span>Technology Literacy</span>
+        <span>Communication</span>
+        <span>Recruitment</span>
+        <span>Partnership Development</span>
+        <span>Program Development</span>
+      </div>
+    </section>
+
+    <!-- =====================================
+         EVENT HIGHLIGHTS
+    ===================================== -->
+
+    <section class="organization-section">
+      <h2>Event Highlights</h2>
+
+      <div class="impact-grid">
+        <div class="impact-card">Coding Workshops</div>
+
+        <div class="impact-card">Technology Literacy Sessions</div>
+
+        <div class="impact-card">Professional Development</div>
+
+        <div class="impact-card">Guest Speakers</div>
+
+        <div class="impact-card">Community Service</div>
+
+        <div class="impact-card">Networking Events</div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         RAMSCODE GALLERY
+    ===================================== -->
+
+    <section class="organization-section">
+      <h2>Gallery</h2>
+
+      <div class="gallery">
+        <!-- STRIVE FOR PEACE -->
+
+        <div class="gallery-item" tabindex="0">
+          <img
+            src="assets/leadership/RAMScode/RAMS-StriveForPeace-Nov19-26.png"
+            alt="Strive for Peace event"
+            loading="lazy"
+          />
+
+          <div class="gallery-overlay">
+            <h3>Strive for Peace</h3>
+
+            <p>
+              A peaceful act of protest, solidarity, remembrance, and community
+              building following the tragic loss of life during Winston-Salem
+              State University's 2026 Homecoming.
+            </p>
+          </div>
+        </div>
+
+        <!-- BOO GRAMS -->
+
+        <div class="gallery-item" tabindex="0">
+          <img
+            src="assets/leadership/RAMScode/RAMS-BooGram26.png"
+            alt="Boo Gram event"
+            loading="lazy"
+          />
+          <div class="gallery-overlay">
+            <h3>Boo Grams</h3>
+            <p>
+              A seasonal student fundraiser and community appreciation event.
+            </p>
+          </div>
+        </div>
+
+        <!-- PINK OUT SOCIAL -->
+
+        <div class="gallery-item" tabindex="0">
+          <img
+            src="assets/leadership/RAMScode/RAMS-PinkOutSocial26.png"
+            alt="Pink Out social"
+            loading="lazy"
+          />
+          <div class="gallery-overlay">
+            <h3>Pink Out Social</h3>
+            <p>
+              A breast cancer awareness event that brought students together
+              through service, education, and networking.
+            </p>
+          </div>
+        </div>
+
+        <!-- MOVIE NIGHT -->
+
+        <div class="gallery-item" tabindex="0">
+          <img
+            src="assets/leadership/RAMScode/RAMS-MovieNight-Oct27-26.png"
+            alt="Movie Night"
+            loading="lazy"
+          />
+          <div class="gallery-overlay">
+            <h3>Movie Night</h3>
+            <p>
+              An evening of fellowship, relaxation, and community connection.
+            </p>
+          </div>
+        </div>
+
+        <!-- ACCEPT ALL COOKIES -->
+
+        <div class="gallery-item" tabindex="0">
+          <img
+            src="assets/leadership/RAMScode/RAMS-AcceptAllCookies26.png"
+            alt="Accept All Cookies event"
+            loading="lazy"
+          />
+          <div class="gallery-overlay">
+            <h3>Accept All Cookies?</h3>
+            <p>
+              A cookie fundraiser focused on cookies, consent, and digital
+              awareness.
+            </p>
+          </div>
+        </div>
+
+        <!-- DONUT SALE -->
+
+        <div class="gallery-item" tabindex="0">
+          <img
+            src="assets/leadership/RAMScode/RAMS-DonutSale-Apr24-26.png"
+            alt="Donut Sale"
+            loading="lazy"
+          />
+          <div class="gallery-overlay">
+            <h3>Donut Sale</h3>
+            <p>
+              A fundraising event that supported RAMSCode initiatives and
+              appreciation for the environment.
+            </p>
+          </div>
+        </div>
+
+        <!-- PIE A PROFESSOR -->
+
+        <div class="gallery-item" tabindex="0">
+          <img
+            src="assets/leadership/RAMScode/RAMS-PieAProfessor-Apr22-26.png"
+            alt="Pie a Professor event"
+            loading="lazy"
+          />
+          <div class="gallery-overlay">
+            <h3>Pie a Professor</h3>
+            <p>
+              A fun campus fundraiser that connected students and faculty
+              through service.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         RETURN TO PORTFOLIO
+    ===================================== -->
+
+    <section class="organization-section back-section">
+      <a href="index.html" class="back-button"> ← Return to Portfolio </a>
+    </section>
+  </body>
+</html>
